@@ -1,0 +1,77 @@
+Root cause:
+The detail rows inside each pillar were not rendering because the renderer in js/game-data.js was matching scoring criterion labels by exact string equality against a canonical benchmarkCriteria map.
+
+Many upstream JSON entries use alternate labels instead of the canonical labels expected by the renderer. Example from Prey:
+- "Launch standard edition retail price (USD)" instead of "Launch retail price (USD)"
+- "Early access/demo pricing" instead of "Early access/demo price"
+- "Loot boxes/randomized paid rewards" instead of "Loot boxes/random rewards"
+- "Post-launch support, updates, and DLCs" instead of "Post-launch support duration"
+- "Announcement lead time before US launch" instead of "Announcement lead time"
+- "Pre-launch trailers, content updates, community feedback" instead of "Pre-launch trailers and community feedback"
+- "Advertised features present at launch" instead of "Advertised feature delivery at launch"
+- "Average expected duration of main campaign" instead of "Main campaign/core duration"
+- "Variety of outcomes/game endings" instead of "Outcome/ending variety"
+- "Accessibility features (subtitles, colorblind modes, difficulty adjustments)" instead of "Accessibility features"
+- "Control input methods supported" instead of "Input methods"
+- "Localization and translation breadth" instead of "Localization and translation"
+- "State of initial player reviews after first month of launch" instead of "First-month player review state"
+- "Game completely playable offline" instead of "Offline playability"
+- "Launch-day cross-platform multiplayer support" instead of "Crossplay at launch"
+- "Modding support level" instead of "Modding support"
+
+Why this broke rendering:
+When the label does not match the canonical benchmark key exactly, the lookup fails and the code stops rendering the matching benchmark item. The Pillar Score Breakdown then appears blank or incomplete.
+
+The fix implemented locally:
+We added canonical alias normalization in js/game-data.js so the renderer resolves alternate labels to the same canonical benchmark keys before rendering.
+
+Examples of the normalization logic:
+- direct alias mapping (old label -> canonical label)
+- fuzzy normalization for punctuation, wording differences, and legacy phrasing
+- fallback lookup by normalized string comparison against benchmarkCriteria keys
+
+This was done to avoid one-off fixes for each game and make the site robust against upstream data changes.
+
+What the upstream data fix should be:
+Rather than patching the frontend to match all variants, the upstream dataset should standardize each question label to the canonical benchmark label names used in benchmarkCriteria.
+
+Canonical labels expected by the frontend:
+- values:
+  - Launch retail price (USD)
+  - Early access/demo price
+  - Microtransactions at launch
+  - Loot boxes/random rewards
+  - Battle pass/subscription model
+  - In-game advertisements
+- ethics:
+  - Announcement lead time
+  - Post-launch support duration
+  - Advertised feature delivery at launch
+  - Pre-launch trailers and community feedback
+- gameplay:
+  - Main campaign/core duration
+  - Outcome/ending variety
+- accessibility:
+  - Input methods
+  - Accessibility features
+  - Localization and translation
+- standards:
+  - Offline playability
+  - Crossplay at launch
+  - Modding support
+  - File size optimization
+  - First-month player review state
+
+Best practice for upstream agents:
+1. Keep each scoring.question.label identical to the canonical benchmark key.
+2. Do not invent alternate label wording that differs by phrasing or punctuation.
+3. If a data source has a legacy label, convert it to the canonical name before sending it downstream.
+4. Preserve the numeric score and rationale, but normalize the label so the client can match on a stable string.
+
+Files involved:
+- js/game-data.js
+- json/first_person_shooter_games_v1.06.json
+- plus other genre JSON files that may contain the same legacy naming variants
+
+Verification status:
+The label-mapping sweep across the dataset returned 0 unmatched labels after the normalization fix, confirming the criteria detail rows can resolve correctly again.
