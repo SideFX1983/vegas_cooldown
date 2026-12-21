@@ -142,31 +142,92 @@ document.addEventListener('DOMContentLoaded', () => {
         values: {
             'Launch standard edition retail price (USD)': 'Launch retail price (USD)',
             'Early access/demo pricing': 'Early access/demo price',
-            'Loot boxes/randomized paid rewards': 'Loot boxes/random rewards'
+            'Loot boxes/randomized paid rewards': 'Loot boxes/random rewards',
+            'Launch retail price (USD)': 'Launch retail price (USD)',
+            'Early access/demo price': 'Early access/demo price',
+            'Microtransactions at launch': 'Microtransactions at launch',
+            'Loot boxes/random rewards': 'Loot boxes/random rewards',
+            'Battle pass/subscription model': 'Battle pass/subscription model',
+            'In-game advertisements': 'In-game advertisements'
         },
         ethics: {
             'Post-launch support, updates, and DLCs': 'Post-launch support duration',
             'Announcement lead time before US launch': 'Announcement lead time',
             'Pre-launch trailers, content updates, community feedback': 'Pre-launch trailers and community feedback',
             'Pre-launch trailers/feedback adaptations': 'Pre-launch trailers and community feedback',
-            'Advertised features present at launch': 'Advertised feature delivery at launch'
+            'Advertised features present at launch': 'Advertised feature delivery at launch',
+            'Post-launch support duration': 'Post-launch support duration',
+            'Announcement lead time': 'Announcement lead time',
+            'Advertised feature delivery at launch': 'Advertised feature delivery at launch',
+            'Pre-launch trailers and community feedback': 'Pre-launch trailers and community feedback'
         },
         gameplay: {
+            'Average expected duration of main campaign': 'Main campaign/core duration',
             'Average expected duration of main campaign/core experience': 'Main campaign/core duration',
-            'Variety of outcomes/game endings': 'Outcome/ending variety'
+            'Variety of outcomes/game endings': 'Outcome/ending variety',
+            'Main campaign/core duration': 'Main campaign/core duration',
+            'Outcome/ending variety': 'Outcome/ending variety'
         },
         accessibility: {
             'Accessibility features (subtitles, colorblind modes, difficulty adjustments)': 'Accessibility features',
             'Control input methods supported': 'Input methods',
-            'Localization and translation breadth': 'Localization and translation'
+            'Localization and translation breadth': 'Localization and translation',
+            'Input methods': 'Input methods',
+            'Accessibility features': 'Accessibility features',
+            'Localization and translation': 'Localization and translation'
         },
         standards: {
             'State of initial player reviews after first month of launch': 'First-month player review state',
             'Game completely playable offline': 'Offline playability',
             'Launch-day cross-platform multiplayer support': 'Crossplay at launch',
-            'Modding support level': 'Modding support'
+            'Modding support level': 'Modding support',
+            'Offline playability': 'Offline playability',
+            'Crossplay at launch': 'Crossplay at launch',
+            'Modding support': 'Modding support',
+            'File size optimization': 'File size optimization',
+            'First-month player review state': 'First-month player review state'
         }
     };
+
+    function normalizeCriterionLabelForLookup(label) {
+        return String(label || '')
+            .trim()
+            .toLowerCase()
+            .replace(/&/g, ' and ')
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .replace(/\bstandard edition\b/g, '')
+            .replace(/\bcore experience\b/g, '')
+            .replace(/\bbefore us launch\b/g, '')
+            .replace(/\bof\b/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function resolveCriterionLabel(pillarKey, rawCriterion) {
+        const source = String(rawCriterion || '').trim();
+        if (!source) return source;
+
+        const directAlias = criterionAliases[pillarKey]?.[source];
+        if (directAlias) return directAlias;
+
+        const normalizedSource = normalizeCriterionLabelForLookup(source);
+        const aliases = criterionAliases[pillarKey] || {};
+
+        for (const [alias, canonical] of Object.entries(aliases)) {
+            if (normalizeCriterionLabelForLookup(alias) === normalizedSource) {
+                return canonical;
+            }
+        }
+
+        const benchmarkKeys = Object.keys(benchmarkCriteria[pillarKey] || {});
+        for (const benchmarkKey of benchmarkKeys) {
+            if (normalizeCriterionLabelForLookup(benchmarkKey) === normalizedSource) {
+                return benchmarkKey;
+            }
+        }
+
+        return source;
+    }
     const fallbackFindingsBySlug = {
         'half-life': {
             values: [
@@ -265,7 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const match = normalizedPart.match(/([^:]+):\s*(-?\d+(?:\.\d+)?)/);
             if (!match) return;
             const rawCriterion = match[1].trim();
-            const canonicalCriterion = criterionAliases[pillarKey]?.[rawCriterion] || rawCriterion;
+            const canonicalCriterion = resolveCriterionLabel(pillarKey, rawCriterion);
             scores.set(canonicalCriterion, Number.parseFloat(match[2]));
         });
 
@@ -311,7 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         questions.forEach(question => {
             const rawCriterion = String(question?.label || '').trim();
-            const criterion = criterionAliases[pillarKey]?.[rawCriterion] || rawCriterion;
+            const criterion = resolveCriterionLabel(pillarKey, rawCriterion);
             const branches = criterionMap[criterion];
             const score = Number(question?.score);
             if (!branches || !Number.isFinite(score)) return;

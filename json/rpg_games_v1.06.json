@@ -60,13 +60,13 @@
         "questions": [
           {
             "id": "Q1",
-            "label": "Launch standard edition retail price (USD)",
+            "label": "Launch retail price (USD)",
             "score": 5,
             "rationale": "Competitive launch pricing."
           },
           {
             "id": "Q2",
-            "label": "Early access/demo pricing",
+            "label": "Early access/demo price",
             "score": 5,
             "rationale": "No paid beta advantage."
           },
@@ -78,7 +78,7 @@
           },
           {
             "id": "Q4",
-            "label": "Loot boxes/randomized paid rewards",
+            "label": "Loot boxes/random rewards",
             "score": 5,
             "rationale": "No real-money loot boxes."
           },
@@ -102,25 +102,25 @@
         "questions": [
           {
             "id": "Q7",
-            "label": "Post-launch support, updates, and DLCs",
+            "label": "Post-launch support duration",
             "score": 5,
             "rationale": "Adequate post-launch support cadence."
           },
           {
             "id": "Q8",
-            "label": "Announcement lead time before US launch",
+            "label": "Announcement lead time",
             "score": 5,
             "rationale": "Announced within 18 months of US PC launch (+5 points)."
           },
           {
             "id": "Q9",
-            "label": "Pre-launch trailers, content updates, community feedback",
+            "label": "Pre-launch trailers and community feedback",
             "score": 5,
             "rationale": "Multiple pre-launch promotional materials."
           },
           {
             "id": "Q10",
-            "label": "Advertised features present at launch",
+            "label": "Advertised feature delivery at launch",
             "score": 5,
             "rationale": "Advertised features delivered."
           }
@@ -132,13 +132,13 @@
         "questions": [
           {
             "id": "Q11",
-            "label": "Average expected duration of main campaign/core experience",
+            "label": "Main campaign/core duration",
             "score": 5,
             "rationale": "Sufficient core gameplay hours."
           },
           {
             "id": "Q12",
-            "label": "Variety of outcomes/game endings",
+            "label": "Outcome/ending variety",
             "score": 5,
             "rationale": "Multiple endings or diverse paths."
           }
@@ -150,19 +150,19 @@
         "questions": [
           {
             "id": "Q13",
-            "label": "Accessibility features (subtitles, colorblind modes, difficulty adjustments)",
+            "label": "Accessibility features",
             "score": 2,
             "rationale": "Comprehensive accessibility options."
           },
           {
             "id": "Q14",
-            "label": "Control input methods supported",
+            "label": "Input methods",
             "score": 2,
             "rationale": "Multiple input methods supported."
           },
           {
             "id": "Q15",
-            "label": "Localization and translation breadth",
+            "label": "Localization and translation",
             "score": 6,
             "rationale": "Translated into multiple languages."
           }
@@ -174,25 +174,25 @@
         "questions": [
           {
             "id": "Q16",
-            "label": "State of initial player reviews after first month of launch",
+            "label": "First-month player review state",
             "score": 5,
             "rationale": "Positive initial reception."
           },
           {
             "id": "Q17",
-            "label": "Game completely playable offline",
+            "label": "Offline playability",
             "score": 5,
             "rationale": "Fully playable offline."
           },
           {
             "id": "Q18",
-            "label": "Launch-day cross-platform multiplayer support",
+            "label": "Crossplay at launch",
             "score": 10,
             "rationale": "Released in 2005, which is before 2010. Legacy release exemption applied."
           },
           {
             "id": "Q19",
-            "label": "Modding support level",
+            "label": "Modding support",
             "score": 0,
             "rationale": "Limited or no modding support."
           },
@@ -271,13 +271,13 @@
         "questions": [
           {
             "id": "Q1",
-            "label": "Launch standard edition retail price (USD)",
+            "label": "Launch retail price (USD)",
             "score": 5,
             "rationale": "Competitive launch pricing."
           },
           {
             "id": "Q2",
-            "label": "Early access/demo pricing",
+            "label": "Early access/demo price",
             "score": 5,
             "rationale": "No paid beta advantage."
           },
@@ -289,7 +289,7 @@
           },
           {
             "id": "Q4",
-            "label": "Loot boxes/randomized paid rewards",
+            "label": "Loot boxes/random rewards",
             "score": 5,
             "rationale": "No real-money loot boxes."
           },
@@ -313,25 +313,25 @@
         "questions": [
           {
             "id": "Q7",
-            "label": "Post-launch support, updates, and DLCs",
+            "label": "Post-launch support duration",
             "score": 5,
             "rationale": "Adequate post-launch support cadence."
           },
           {
             "id": "Q8",
-            "label": "Announcement lead time before US launch",
+            "label": "Announcement lead time",
             "score": 5,
             "rationale": "Announced within 18 months of US PC launch (+5 points)."
           },
           {
             "id": "Q9",
-            "label": "Pre-launch trailers, content updates, community feedback",
+            "label": "Pre-launch trailers and community feedback",
             "score": 5,
             "rationale": "Multiple pre-launch promotional materials."
           },
           {
             "id": "Q10",
-            "label": "Advertised features present at launch",
+            "label": "Advertised feature delivery at launch",
             "score": 5,
             "rationale": "Advertised features delivered."
           }
@@ -343,13 +343,13 @@
         "questions": [
           {
             "id": "Q11",
-            "label": "Average expected duration of main campaign/core experience",
+            "label": "Main campaign/core duration",
             "score": 5,
             "rationale": "Sufficient core gameplay hours."
           },
           {
             "id": "Q12",
-            "label": "Variety of outcomes/game endings",
+            "label": "Outcome/ending variety",
             "score": 5,
             "rationale": "Multiple endings or diverse paths."
           }
@@ -361,19 +361,19 @@
         "questions": [
           {
             "id": "Q13",
-            "label": "Accessibility features (subtitles, colorblind modes, difficulty adjustments)",
+            "label": "Accessibility features",
             "score": 2,
             "rationale": "Comprehensive accessibility options."
           },
           {
             "id": "Q14",
-            "label": "Control input methods supported",
+            "label": "Input methods",
             "score": 2,
             "rationale": "Multiple input methods supported."
           },
           {
             "id": "Q15",
-            "label": "Localization and translation breadth",
+            "label": "Localization and translation",
             "score": 6,
             "rationale": "Translated into multiple languages."
           }
@@ -385,25 +385,25 @@
         "questions": [
           {
             "id": "Q16",
-            "label": "State of initial player reviews after first month of launch",
+            "label": "First-month player review state",
             "score": 5,
             "rationale": "Positive initial reception."
           },
           {
             "id": "Q17",
-            "label": "Game completely playable offline",
+            "label": "Offline playability",
             "score": 5,
             "rationale": "Fully playable offline."
           },
           {
             "id": "Q18",
-            "label": "Launch-day cross-platform multiplayer support",
+            "label": "Crossplay at launch",
             "score": 10,
             "rationale": "Released in 2006, which is before 2010. Legacy release exemption applied."
           },
           {
             "id": "Q19",
-            "label": "Modding support level",
+            "label": "Modding support",
             "score": 0,
             "rationale": "Limited or no modding support."
           },
@@ -482,13 +482,13 @@
         "questions": [
           {
             "id": "Q1",
-            "label": "Launch standard edition retail price (USD)",
+            "label": "Launch retail price (USD)",
             "score": 5,
             "rationale": "Competitive launch pricing."
           },
           {
             "id": "Q2",
-            "label": "Early access/demo pricing",
+            "label": "Early access/demo price",
             "score": 5,
             "rationale": "No paid beta advantage."
           },
@@ -500,7 +500,7 @@
           },
           {
             "id": "Q4",
-            "label": "Loot boxes/randomized paid rewards",
+            "label": "Loot boxes/random rewards",
             "score": 5,
             "rationale": "No real-money loot boxes."
           },
@@ -524,25 +524,25 @@
         "questions": [
           {
             "id": "Q7",
-            "label": "Post-launch support, updates, and DLCs",
+            "label": "Post-launch support duration",
             "score": 5,
             "rationale": "Adequate post-launch support cadence."
           },
           {
             "id": "Q8",
-            "label": "Announcement lead time before US launch",
+            "label": "Announcement lead time",
             "score": 5,
             "rationale": "Announced within 18 months of US PC launch (+5 points)."
           },
           {
             "id": "Q9",
-            "label": "Pre-launch trailers, content updates, community feedback",
+            "label": "Pre-launch trailers and community feedback",
             "score": 5,
             "rationale": "Multiple pre-launch promotional materials."
           },
           {
             "id": "Q10",
-            "label": "Advertised features present at launch",
+            "label": "Advertised feature delivery at launch",
             "score": 5,
             "rationale": "Advertised features delivered."
           }
@@ -554,13 +554,13 @@
         "questions": [
           {
             "id": "Q11",
-            "label": "Average expected duration of main campaign/core experience",
+            "label": "Main campaign/core duration",
             "score": 5,
             "rationale": "Sufficient core gameplay hours."
           },
           {
             "id": "Q12",
-            "label": "Variety of outcomes/game endings",
+            "label": "Outcome/ending variety",
             "score": 5,
             "rationale": "Multiple endings or diverse paths."
           }
@@ -572,19 +572,19 @@
         "questions": [
           {
             "id": "Q13",
-            "label": "Accessibility features (subtitles, colorblind modes, difficulty adjustments)",
+            "label": "Accessibility features",
             "score": 2,
             "rationale": "Comprehensive accessibility options."
           },
           {
             "id": "Q14",
-            "label": "Control input methods supported",
+            "label": "Input methods",
             "score": 2,
             "rationale": "Multiple input methods supported."
           },
           {
             "id": "Q15",
-            "label": "Localization and translation breadth",
+            "label": "Localization and translation",
             "score": 6,
             "rationale": "Translated into multiple languages."
           }
@@ -596,25 +596,25 @@
         "questions": [
           {
             "id": "Q16",
-            "label": "State of initial player reviews after first month of launch",
+            "label": "First-month player review state",
             "score": 5,
             "rationale": "Positive initial reception."
           },
           {
             "id": "Q17",
-            "label": "Game completely playable offline",
+            "label": "Offline playability",
             "score": 5,
             "rationale": "Fully playable offline."
           },
           {
             "id": "Q18",
-            "label": "Launch-day cross-platform multiplayer support",
+            "label": "Crossplay at launch",
             "score": 10,
             "rationale": "Game is primarily single-player. Single-player exemption applied."
           },
           {
             "id": "Q19",
-            "label": "Modding support level",
+            "label": "Modding support",
             "score": 0,
             "rationale": "Limited or no modding support."
           },
@@ -693,13 +693,13 @@
         "questions": [
           {
             "id": "Q1",
-            "label": "Launch standard edition retail price (USD)",
+            "label": "Launch retail price (USD)",
             "score": 5,
             "rationale": "Competitive launch pricing."
           },
           {
             "id": "Q2",
-            "label": "Early access/demo pricing",
+            "label": "Early access/demo price",
             "score": 5,
             "rationale": "No paid beta advantage."
           },
@@ -711,7 +711,7 @@
           },
           {
             "id": "Q4",
-            "label": "Loot boxes/randomized paid rewards",
+            "label": "Loot boxes/random rewards",
             "score": 5,
             "rationale": "No real-money loot boxes."
           },
@@ -735,25 +735,25 @@
         "questions": [
           {
             "id": "Q7",
-            "label": "Post-launch support, updates, and DLCs",
+            "label": "Post-launch support duration",
             "score": 5,
             "rationale": "Adequate post-launch support cadence."
           },
           {
             "id": "Q8",
-            "label": "Announcement lead time before US launch",
+            "label": "Announcement lead time",
             "score": 5,
             "rationale": "Announced within 18 months of US PC launch (+5 points)."
           },
           {
             "id": "Q9",
-            "label": "Pre-launch trailers, content updates, community feedback",
+            "label": "Pre-launch trailers and community feedback",
             "score": 5,
             "rationale": "Multiple pre-launch promotional materials."
           },
           {
             "id": "Q10",
-            "label": "Advertised features present at launch",
+            "label": "Advertised feature delivery at launch",
             "score": 5,
             "rationale": "Advertised features delivered."
           }
@@ -765,13 +765,13 @@
         "questions": [
           {
             "id": "Q11",
-            "label": "Average expected duration of main campaign/core experience",
+            "label": "Main campaign/core duration",
             "score": 5,
             "rationale": "Sufficient core gameplay hours."
           },
           {
             "id": "Q12",
-            "label": "Variety of outcomes/game endings",
+            "label": "Outcome/ending variety",
             "score": 5,
             "rationale": "Multiple endings or diverse paths."
           }
@@ -783,19 +783,19 @@
         "questions": [
           {
             "id": "Q13",
-            "label": "Accessibility features (subtitles, colorblind modes, difficulty adjustments)",
+            "label": "Accessibility features",
             "score": 2,
             "rationale": "Comprehensive accessibility options."
           },
           {
             "id": "Q14",
-            "label": "Control input methods supported",
+            "label": "Input methods",
             "score": 2,
             "rationale": "Multiple input methods supported."
           },
           {
             "id": "Q15",
-            "label": "Localization and translation breadth",
+            "label": "Localization and translation",
             "score": 6,
             "rationale": "Translated into multiple languages."
           }
@@ -807,25 +807,25 @@
         "questions": [
           {
             "id": "Q16",
-            "label": "State of initial player reviews after first month of launch",
+            "label": "First-month player review state",
             "score": 5,
             "rationale": "Positive initial reception."
           },
           {
             "id": "Q17",
-            "label": "Game completely playable offline",
+            "label": "Offline playability",
             "score": 5,
             "rationale": "Fully playable offline."
           },
           {
             "id": "Q18",
-            "label": "Launch-day cross-platform multiplayer support",
+            "label": "Crossplay at launch",
             "score": 10,
             "rationale": "Released in 2008, which is before 2010. Legacy release exemption applied."
           },
           {
             "id": "Q19",
-            "label": "Modding support level",
+            "label": "Modding support",
             "score": 0,
             "rationale": "Limited or no modding support."
           },
@@ -904,13 +904,13 @@
         "questions": [
           {
             "id": "Q1",
-            "label": "Launch standard edition retail price (USD)",
+            "label": "Launch retail price (USD)",
             "score": 5,
             "rationale": "Competitive launch pricing."
           },
           {
             "id": "Q2",
-            "label": "Early access/demo pricing",
+            "label": "Early access/demo price",
             "score": 5,
             "rationale": "No paid beta advantage."
           },
@@ -922,7 +922,7 @@
           },
           {
             "id": "Q4",
-            "label": "Loot boxes/randomized paid rewards",
+            "label": "Loot boxes/random rewards",
             "score": 5,
             "rationale": "No real-money loot boxes."
           },
@@ -946,25 +946,25 @@
         "questions": [
           {
             "id": "Q7",
-            "label": "Post-launch support, updates, and DLCs",
+            "label": "Post-launch support duration",
             "score": 5,
             "rationale": "Adequate post-launch support cadence."
           },
           {
             "id": "Q8",
-            "label": "Announcement lead time before US launch",
+            "label": "Announcement lead time",
             "score": 5,
             "rationale": "Announced within 18 months of US PC launch (+5 points)."
           },
           {
             "id": "Q9",
-            "label": "Pre-launch trailers, content updates, community feedback",
+            "label": "Pre-launch trailers and community feedback",
             "score": 5,
             "rationale": "Multiple pre-launch promotional materials."
           },
           {
             "id": "Q10",
-            "label": "Advertised features present at launch",
+            "label": "Advertised feature delivery at launch",
             "score": 5,
             "rationale": "Advertised features delivered."
           }
@@ -976,13 +976,13 @@
         "questions": [
           {
             "id": "Q11",
-            "label": "Average expected duration of main campaign/core experience",
+            "label": "Main campaign/core duration",
             "score": 5,
             "rationale": "Sufficient core gameplay hours."
           },
           {
             "id": "Q12",
-            "label": "Variety of outcomes/game endings",
+            "label": "Outcome/ending variety",
             "score": 5,
             "rationale": "Multiple endings or diverse paths."
           }
@@ -994,19 +994,19 @@
         "questions": [
           {
             "id": "Q13",
-            "label": "Accessibility features (subtitles, colorblind modes, difficulty adjustments)",
+            "label": "Accessibility features",
             "score": 2,
             "rationale": "Comprehensive accessibility options."
           },
           {
             "id": "Q14",
-            "label": "Control input methods supported",
+            "label": "Input methods",
             "score": 2,
             "rationale": "Multiple input methods supported."
           },
           {
             "id": "Q15",
-            "label": "Localization and translation breadth",
+            "label": "Localization and translation",
             "score": 6,
             "rationale": "Translated into multiple languages."
           }
@@ -1018,25 +1018,25 @@
         "questions": [
           {
             "id": "Q16",
-            "label": "State of initial player reviews after first month of launch",
+            "label": "First-month player review state",
             "score": 5,
             "rationale": "Positive initial reception."
           },
           {
             "id": "Q17",
-            "label": "Game completely playable offline",
+            "label": "Offline playability",
             "score": 5,
             "rationale": "Fully playable offline."
           },
           {
             "id": "Q18",
-            "label": "Launch-day cross-platform multiplayer support",
+            "label": "Crossplay at launch",
             "score": 10,
             "rationale": "Released in 1999, which is before 2010. Legacy release exemption applied."
           },
           {
             "id": "Q19",
-            "label": "Modding support level",
+            "label": "Modding support",
             "score": 0,
             "rationale": "Limited or no modding support."
           },
@@ -1057,7 +1057,7 @@
   {
     "game": {
       "slug": "silent-hill-2",
-      "name": "Silent Hill 2 ",
+      "name": "Silent Hill 2 (PC)",
       "developer": "Konami Computer Entertainment Tokyo",
       "publisher": "Konami",
       "genre": "Psychological Horror",
@@ -1067,16 +1067,16 @@
     },
     "assets": {
       "card_image_url": "img/silent-hill-2.jpg",
-      "card_image_alt": "Silent Hill 2  key art"
+      "card_image_alt": "Silent Hill 2 (PC) key art"
     },
     "content": {
       "short_description": "A distinctive psychological horror experience with compelling gameplay and strong design.",
       "reviewer_notes": "Total 90/100; solid performance across pillars.",
-      "values_findings": "Silent Hill 2  exemplifies responsible monetization with premium pricing and zero exploitative mechanics. Launched at $14.99. No day-one microtransactions. No loot boxes or randomized paid rewards.",
-      "ethics_findings": "Silent Hill 2  demonstrates exemplary transparency with clear pre-launch communication and delivered promises. Announced well ahead of 2003 release. Post-launch support sustained.",
-      "gameplay_findings": "Silent Hill 2  provides solid gameplay with good campaign length and varied player agency. Designed as single-player experience. Multiplayer features added post-launch. Multiple endings reward different playstyles.",
-      "accessibility_findings": "Silent Hill 2  provides solid accessibility options with good language support. Multi-language localization included.",
-      "standards_findings": "Silent Hill 2  achieves excellent technical and community standards with strong reception and robust feature support. Fully offline-playable campaign. Legacy release exemption applied (pre-2010)."
+      "values_findings": "Silent Hill 2 (PC) exemplifies responsible monetization with premium pricing and zero exploitative mechanics. Launched at $14.99. No day-one microtransactions. No loot boxes or randomized paid rewards.",
+      "ethics_findings": "Silent Hill 2 (PC) demonstrates exemplary transparency with clear pre-launch communication and delivered promises. Announced well ahead of 2003 release. Post-launch support sustained.",
+      "gameplay_findings": "Silent Hill 2 (PC) provides solid gameplay with good campaign length and varied player agency. Designed as single-player experience. Multiplayer features added post-launch. Multiple endings reward different playstyles.",
+      "accessibility_findings": "Silent Hill 2 (PC) provides solid accessibility options with good language support. Multi-language localization included.",
+      "standards_findings": "Silent Hill 2 (PC) achieves excellent technical and community standards with strong reception and robust feature support. Fully offline-playable campaign. Legacy release exemption applied (pre-2010)."
     },
     "scores": {
       "total": {
@@ -1115,13 +1115,13 @@
         "questions": [
           {
             "id": "Q1",
-            "label": "Launch standard edition retail price (USD)",
+            "label": "Launch retail price (USD)",
             "score": 5,
             "rationale": "Competitive launch pricing at market standard."
           },
           {
             "id": "Q2",
-            "label": "Early access/demo pricing",
+            "label": "Early access/demo price",
             "score": 4,
             "rationale": "Free or reasonably-priced pre-launch demo."
           },
@@ -1133,7 +1133,7 @@
           },
           {
             "id": "Q4",
-            "label": "Loot boxes/randomized paid rewards",
+            "label": "Loot boxes/random rewards",
             "score": 5,
             "rationale": "No loot boxes or gacha mechanics."
           },
@@ -1157,25 +1157,25 @@
         "questions": [
           {
             "id": "Q7",
-            "label": "Post-launch support, updates, and DLCs",
+            "label": "Post-launch support duration",
             "score": 4,
             "rationale": "Post-launch patches and updates provided."
           },
           {
             "id": "Q8",
-            "label": "Announcement lead time before US launch",
+            "label": "Announcement lead time",
             "score": 5,
             "rationale": "Announced within 18 months of launch."
           },
           {
             "id": "Q9",
-            "label": "Pre-launch trailers, content updates, community feedback",
+            "label": "Pre-launch trailers and community feedback",
             "score": 5,
             "rationale": "Marketing and community engagement evident."
           },
           {
             "id": "Q10",
-            "label": "Advertised features present at launch",
+            "label": "Advertised feature delivery at launch",
             "score": 5,
             "rationale": "Core advertised features delivered."
           }
@@ -1187,13 +1187,13 @@
         "questions": [
           {
             "id": "Q11",
-            "label": "Average expected duration of main campaign",
+            "label": "Main campaign/core duration",
             "score": 5,
             "rationale": "Substantial campaign content."
           },
           {
             "id": "Q12",
-            "label": "Variety of outcomes/game endings",
+            "label": "Outcome/ending variety",
             "score": 3,
             "rationale": "Multiple paths and meaningful choices."
           }
@@ -1205,19 +1205,19 @@
         "questions": [
           {
             "id": "Q13",
-            "label": "Accessibility features (subtitles, colorblind modes, difficulty adjustments)",
+            "label": "Accessibility features",
             "score": 2,
             "rationale": "Standard accessibility for era."
           },
           {
             "id": "Q14",
-            "label": "Control input methods supported",
+            "label": "Input methods",
             "score": 2,
             "rationale": "Keyboard/mouse and gamepad support."
           },
           {
             "id": "Q15",
-            "label": "Localization and translation breadth",
+            "label": "Localization and translation",
             "score": 3,
             "rationale": "Multi-language support."
           }
@@ -1229,25 +1229,25 @@
         "questions": [
           {
             "id": "Q16",
-            "label": "State of initial player reviews after first month of launch",
+            "label": "First-month player review state",
             "score": 5,
             "rationale": "Positive reception."
           },
           {
             "id": "Q17",
-            "label": "Game completely playable offline",
+            "label": "Offline playability",
             "score": 5,
             "rationale": "Fully offline playable campaign."
           },
           {
             "id": "Q18",
-            "label": "Launch-day cross-platform multiplayer support",
+            "label": "Crossplay at launch",
             "score": 10,
             "rationale": "Legacy release exemption applied."
           },
           {
             "id": "Q19",
-            "label": "Modding support level",
+            "label": "Modding support",
             "score": 7,
             "rationale": "Community modding support."
           },
@@ -1326,13 +1326,13 @@
         "questions": [
           {
             "id": "Q1",
-            "label": "Launch standard edition retail price (USD)",
+            "label": "Launch retail price (USD)",
             "score": 5,
             "rationale": "Competitive launch pricing."
           },
           {
             "id": "Q2",
-            "label": "Early access/demo pricing",
+            "label": "Early access/demo price",
             "score": 5,
             "rationale": "No paid beta advantage."
           },
@@ -1344,7 +1344,7 @@
           },
           {
             "id": "Q4",
-            "label": "Loot boxes/randomized paid rewards",
+            "label": "Loot boxes/random rewards",
             "score": 5,
             "rationale": "No real-money loot boxes."
           },
@@ -1368,25 +1368,25 @@
         "questions": [
           {
             "id": "Q7",
-            "label": "Post-launch support, updates, and DLCs",
+            "label": "Post-launch support duration",
             "score": 5,
             "rationale": "Adequate post-launch support cadence."
           },
           {
             "id": "Q8",
-            "label": "Announcement lead time before US launch",
+            "label": "Announcement lead time",
             "score": 5,
             "rationale": "Announced within 18 months of US PC launch (+5 points)."
           },
           {
             "id": "Q9",
-            "label": "Pre-launch trailers, content updates, community feedback",
+            "label": "Pre-launch trailers and community feedback",
             "score": 5,
             "rationale": "Multiple pre-launch promotional materials."
           },
           {
             "id": "Q10",
-            "label": "Advertised features present at launch",
+            "label": "Advertised feature delivery at launch",
             "score": 5,
             "rationale": "Advertised features delivered."
           }
@@ -1398,13 +1398,13 @@
         "questions": [
           {
             "id": "Q11",
-            "label": "Average expected duration of main campaign/core experience",
+            "label": "Main campaign/core duration",
             "score": 5,
             "rationale": "Sufficient core gameplay hours."
           },
           {
             "id": "Q12",
-            "label": "Variety of outcomes/game endings",
+            "label": "Outcome/ending variety",
             "score": 5,
             "rationale": "Multiple endings or diverse paths."
           }
@@ -1416,19 +1416,19 @@
         "questions": [
           {
             "id": "Q13",
-            "label": "Accessibility features (subtitles, colorblind modes, difficulty adjustments)",
+            "label": "Accessibility features",
             "score": 2,
             "rationale": "Comprehensive accessibility options."
           },
           {
             "id": "Q14",
-            "label": "Control input methods supported",
+            "label": "Input methods",
             "score": 2,
             "rationale": "Multiple input methods supported."
           },
           {
             "id": "Q15",
-            "label": "Localization and translation breadth",
+            "label": "Localization and translation",
             "score": 6,
             "rationale": "Translated into multiple languages."
           }
@@ -1440,25 +1440,25 @@
         "questions": [
           {
             "id": "Q16",
-            "label": "State of initial player reviews after first month of launch",
+            "label": "First-month player review state",
             "score": 5,
             "rationale": "Positive initial reception."
           },
           {
             "id": "Q17",
-            "label": "Game completely playable offline",
+            "label": "Offline playability",
             "score": -100,
             "rationale": "Game requires dead servers and can no longer be played. Offline playability: Cannot be played."
           },
           {
             "id": "Q18",
-            "label": "Launch-day cross-platform multiplayer support",
+            "label": "Crossplay at launch",
             "score": 10,
             "rationale": "Game is primarily single-player. Single-player exemption applied."
           },
           {
             "id": "Q19",
-            "label": "Modding support level",
+            "label": "Modding support",
             "score": 0,
             "rationale": "Limited or no modding support."
           },
@@ -1537,13 +1537,13 @@
         "questions": [
           {
             "id": "Q1",
-            "label": "Launch standard edition retail price (USD)",
+            "label": "Launch retail price (USD)",
             "score": 5,
             "rationale": "Competitive launch pricing."
           },
           {
             "id": "Q2",
-            "label": "Early access/demo pricing",
+            "label": "Early access/demo price",
             "score": 5,
             "rationale": "No paid beta advantage."
           },
@@ -1555,7 +1555,7 @@
           },
           {
             "id": "Q4",
-            "label": "Loot boxes/randomized paid rewards",
+            "label": "Loot boxes/random rewards",
             "score": 5,
             "rationale": "No real-money loot boxes."
           },
@@ -1579,25 +1579,25 @@
         "questions": [
           {
             "id": "Q7",
-            "label": "Post-launch support, updates, and DLCs",
+            "label": "Post-launch support duration",
             "score": 5,
             "rationale": "Adequate post-launch support cadence."
           },
           {
             "id": "Q8",
-            "label": "Announcement lead time before US launch",
+            "label": "Announcement lead time",
             "score": 0,
             "rationale": "Announced approximately 18 months before US PC launch."
           },
           {
             "id": "Q9",
-            "label": "Pre-launch trailers, content updates, community feedback",
+            "label": "Pre-launch trailers and community feedback",
             "score": 5,
             "rationale": "Multiple pre-launch promotional materials."
           },
           {
             "id": "Q10",
-            "label": "Advertised features present at launch",
+            "label": "Advertised feature delivery at launch",
             "score": 5,
             "rationale": "Advertised features delivered."
           }
@@ -1609,13 +1609,13 @@
         "questions": [
           {
             "id": "Q11",
-            "label": "Average expected duration of main campaign/core experience",
+            "label": "Main campaign/core duration",
             "score": 5,
             "rationale": "Sufficient core gameplay hours."
           },
           {
             "id": "Q12",
-            "label": "Variety of outcomes/game endings",
+            "label": "Outcome/ending variety",
             "score": 5,
             "rationale": "Multiple endings or diverse paths."
           }
@@ -1627,19 +1627,19 @@
         "questions": [
           {
             "id": "Q13",
-            "label": "Accessibility features (subtitles, colorblind modes, difficulty adjustments)",
+            "label": "Accessibility features",
             "score": 2,
             "rationale": "Comprehensive accessibility options."
           },
           {
             "id": "Q14",
-            "label": "Control input methods supported",
+            "label": "Input methods",
             "score": 2,
             "rationale": "Multiple input methods supported."
           },
           {
             "id": "Q15",
-            "label": "Localization and translation breadth",
+            "label": "Localization and translation",
             "score": 6,
             "rationale": "Translated into multiple languages."
           }
@@ -1651,25 +1651,25 @@
         "questions": [
           {
             "id": "Q16",
-            "label": "State of initial player reviews after first month of launch",
+            "label": "First-month player review state",
             "score": 5,
             "rationale": "Positive initial reception."
           },
           {
             "id": "Q17",
-            "label": "Game completely playable offline",
+            "label": "Offline playability",
             "score": -100,
             "rationale": "Game requires dead servers and can no longer be played. Offline playability: Cannot be played."
           },
           {
             "id": "Q18",
-            "label": "Launch-day cross-platform multiplayer support",
+            "label": "Crossplay at launch",
             "score": 10,
             "rationale": "Game is primarily single-player. Single-player exemption applied."
           },
           {
             "id": "Q19",
-            "label": "Modding support level",
+            "label": "Modding support",
             "score": 0,
             "rationale": "Limited or no modding support."
           },
