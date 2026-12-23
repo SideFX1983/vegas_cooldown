@@ -336,29 +336,54 @@ document.addEventListener('DOMContentLoaded', () => {
             listItem.appendChild(criterion);
         }
 
+        const result = document.createElement('div');
+        result.className = 'benchmark-result';
+
         const label = document.createElement('span');
-        label.className = item.className;
+        label.className = `benchmark-label ${item.className || ''}`.trim();
         label.textContent = item.label;
+        result.appendChild(label);
 
-        const description = document.createTextNode(` ${item.description} `);
+        if (item.description) {
+            const description = document.createElement('span');
+            description.className = 'benchmark-description';
+            description.textContent = item.description;
+            result.appendChild(description);
+        }
 
-        const points = document.createElement('span');
-        points.className = item.className;
-        points.textContent = item.points;
+        if (item.points) {
+            const points = document.createElement('span');
+            points.className = `benchmark-points ${item.className || ''}`.trim();
+            points.textContent = item.points;
+            result.appendChild(points);
+        }
 
-        listItem.appendChild(label);
-        listItem.appendChild(description);
-        listItem.appendChild(points);
+        listItem.appendChild(result);
 
         return listItem;
     }
 
-    function renderStructuredBenchmarkMatches(pillarKey, questions) {
+    function formatCriterionPoints(score) {
+        if (!Number.isFinite(score)) return '';
+        if (score > 0) return `+${score} points`;
+        if (score === 0) return '0 points';
+        return `${score} points`;
+    }
+
+    function renderStructuredBenchmarkMatches(pillarKey, questions, pillarScore, pillarMax) {
         const contentElement = document.querySelector(pillarSelectors[pillarKey]);
         const criterionMap = benchmarkCriteria[pillarKey];
         if (!contentElement || !criterionMap || !Array.isArray(questions)) return;
 
         contentElement.querySelector('.game-benchmark-list')?.remove();
+        contentElement.querySelector('.game-pillar-score-summary')?.remove();
+
+        if (Number.isFinite(pillarScore) && Number.isFinite(pillarMax)) {
+            const summary = document.createElement('div');
+            summary.className = 'game-pillar-score-summary';
+            summary.innerHTML = `<span>Pillar score</span><strong>${pillarScore}/${pillarMax}</strong>`;
+            contentElement.insertBefore(summary, contentElement.firstChild);
+        }
 
         const list = document.createElement('ul');
         list.className = 'game-benchmark-list';
@@ -368,16 +393,25 @@ document.addEventListener('DOMContentLoaded', () => {
             const criterion = resolveCriterionLabel(pillarKey, rawCriterion);
             const branches = criterionMap[criterion];
             const score = Number(question?.score);
-            if (!branches || !Number.isFinite(score)) return;
+            if (!rawCriterion || !Number.isFinite(score)) return;
 
-            const item = branches[String(score)];
-            if (!item) return;
+            const item = branches?.[String(score)];
+            const fallbackItem = item ? null : {
+                label: 'Result outside rubric branch',
+                className: score > 0 ? 'bonus' : (score < 0 ? 'penalty' : 'neutral'),
+                description: String(question?.rationale || '').trim(),
+                points: formatCriterionPoints(score)
+            };
+            const detailItem = item || fallbackItem;
 
             list.appendChild(createBenchmarkListItem({
                 criterion: rawCriterion,
-                ...item,
-                description: question.rationale || item.description,
-                className: getCriterionItemClassName(item, score, branches)
+                ...detailItem,
+                description: question.rationale || detailItem.description,
+                points: formatCriterionPoints(score),
+                className: item
+                    ? getCriterionItemClassName(item, score, branches)
+                    : `${fallbackItem.className} criterion-tier-1`
             }));
         });
 
@@ -465,12 +499,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderBenchmarkMatchesForData(data) {
         const content = data?.content || {};
         const scoring = data?.scoring || {};
+        const pillarScores = data?.scores?.pillars || {};
         const fallbackFindings = fallbackFindingsBySlug[data?.game?.slug];
 
         ['values', 'ethics', 'gameplay', 'accessibility', 'standards'].forEach(pillarKey => {
             const questions = scoring[pillarKey]?.questions;
             if (Array.isArray(questions) && questions.length > 0) {
-                renderStructuredBenchmarkMatches(pillarKey, questions);
+                const pillarScore = pillarScores[pillarKey]?.score;
+                const pillarMax = pillarScores[pillarKey]?.max;
+                renderStructuredBenchmarkMatches(pillarKey, questions, pillarScore, pillarMax);
                 return;
             }
 
@@ -633,7 +670,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderBenchmarkMatchesForData(benchmarkEntry);
 
         if (Number.isFinite(total.score)) {
-            updateOrnateGameCardScore(document.querySelector('.ornate-game-card'), total.score);
+            updateOrnateGameCardScore(document.querySelector('.ornate-game-card'), total.score, total.tier);
         }
     }
 
@@ -679,7 +716,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const parsedScore = Number.parseFloat(rawScore);
             if (Number.isFinite(parsedScore)) {
                 const scoreValue = Math.max(0, Math.min(100, parsedScore));
-                updateOrnateGameCardScore(document.querySelector('.ornate-game-card'), scoreValue);
+                const suppliedTier = Number.parseInt(params.get('tier'), 10);
+                updateOrnateGameCardScore(
+                    document.querySelector('.ornate-game-card'),
+                    scoreValue,
+                    Number.isFinite(suppliedTier) ? suppliedTier : null
+                );
             }
         }
     }

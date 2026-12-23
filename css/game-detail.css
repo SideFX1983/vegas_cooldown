@@ -232,6 +232,24 @@
     margin: 0;
 }
 
+.game-pillar-score-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(180, 151, 88, .20);
+    color: #e5cf93;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.game-pillar-score-summary strong {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
 .game-benchmark-list {
     display: grid;
     gap: 8px;
@@ -257,9 +275,41 @@
     text-transform: uppercase;
 }
 
+.benchmark-result {
+    display: grid;
+    grid-template-columns: minmax(120px, .55fr) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px;
+}
+
+.benchmark-label {
+    font-weight: 700;
+}
+
+.benchmark-description {
+    color: #c3ceda;
+}
+
+.benchmark-points {
+    white-space: nowrap;
+    font-weight: 800;
+    text-align: right;
+}
+
 .game-benchmark-list .bonus,
 .game-benchmark-list .penalty {
     font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .benchmark-result {
+        grid-template-columns: 1fr auto;
+    }
+
+    .benchmark-description {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
 }
 
 @media (min-width: 1100px) {

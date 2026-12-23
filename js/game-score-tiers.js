@@ -24,6 +24,18 @@ function getOrnateCardFrameClass(totalScore) {
     return frameByTier[getTierFromTotalScore(totalScore)] || 'card-frame-crimson';
 }
 
+function getOrnateCardFrameClassByTier(tier) {
+    const frameByTier = {
+        5: 'card-frame-gold',
+        4: 'card-frame-platinum',
+        3: 'card-frame-violet',
+        2: 'card-frame-emerald',
+        1: 'card-frame-crimson'
+    };
+
+    return frameByTier[tier] || 'card-frame-crimson';
+}
+
 function getTierFromPercent(percent) {
     if (!Number.isFinite(percent)) return 1;
     if (percent >= 100) return 5;

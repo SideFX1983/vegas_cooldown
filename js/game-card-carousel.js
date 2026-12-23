@@ -180,6 +180,7 @@ function toCardDataFromBenchmarkEntry(entry, sourcePath = '') {
     const assets = entry?.assets || {};
     const content = entry?.content || {};
     const pillars = entry?.scores?.pillars || {};
+    const total = entry?.scores?.total || {};
 
     const statsValues = [
         Number(pillars?.values?.score || 0),
@@ -198,7 +199,15 @@ function toCardDataFromBenchmarkEntry(entry, sourcePath = '') {
         genre: game.genre || 'Unknown Genre',
         releaseYear: String(game.release_year || ''),
         releaseDate: game.release_date || game.releaseDate || game.release_datetime || '',
-        totalScore: String(entry?.scores?.total?.score || 0),
+        totalScore: String(total.score ?? 0),
+        totalTier: Number.isFinite(Number(total.tier)) ? Number(total.tier) : null,
+        pillarMaxes: [
+            Number(pillars?.values?.max || 25),
+            Number(pillars?.ethics?.max || 25),
+            Number(pillars?.gameplay?.max || 10),
+            Number(pillars?.accessibility?.max || 10),
+            Number(pillars?.standards?.max || 30)
+        ],
         sourcePath,
         description: content.short_description || '',
         statsValues,
@@ -321,8 +330,8 @@ function cloneCardData(data) {
 }
 
 function getComputedTotalScoreFromCardData(cardData) {
-    const statsValues = Array.isArray(cardData?.statsValues) ? cardData.statsValues : [];
-    return statsValues.reduce((sum, value) => sum + (Number.isFinite(value) ? value : 0), 0);
+    const backendScore = Number(cardData?.totalScore);
+    return Number.isFinite(backendScore) ? backendScore : 0;
 }
 
 function parseScoreValuePair(valueText) {
@@ -341,12 +350,14 @@ function getCardTitle(cardData) {
     return `${cardData.titlePrefix || ''}${cardData.titleText || ''}`.trim();
 }
 
-function buildGamePageUrl(cardData, computedTotalScore, normalizedStats, matchedScoreTier) {
+function buildGamePageUrl(cardData, backendTotalScore, normalizedStats, backendScoreTier) {
     const gameUrl = new URL('game.html', window.location.href);
     const searchParams = gameUrl.searchParams;
 
     const cardTitle = getCardTitle(cardData);
-    const safeScore = Math.max(0, Math.min(100, computedTotalScore));
+    const safeScore = Number.isFinite(backendTotalScore)
+        ? Math.max(0, Math.min(100, backendTotalScore))
+        : 0;
 
     if (cardTitle) {
         searchParams.set('title', cardTitle);
@@ -362,8 +373,8 @@ function buildGamePageUrl(cardData, computedTotalScore, normalizedStats, matched
     searchParams.set('imageAlt', cardData.imageAlt || cardTitle || 'Game art');
     searchParams.set('score', String(Math.round(safeScore)));
 
-    if (Number.isFinite(matchedScoreTier)) {
-        searchParams.set('tier', String(matchedScoreTier));
+    if (Number.isFinite(backendScoreTier)) {
+        searchParams.set('tier', String(backendScoreTier));
     }
 
     const defaultPillarPoints = {
@@ -466,24 +477,28 @@ function createGameCard(cardData) {
     const yearElement = cardClone.querySelector('.year-line');
     yearElement.innerHTML = `<span class="meta-label">Year of Release</span> <span class="meta-value">${cardData.releaseYear}</span>`;
 
-    /* Compute total score from stat values */
+    /* Use the pillar values and total provided by the JSON. */
     const normalizedStats = Array.from({ length: 5 }, (_, index) => {
         const rawValue = Array.isArray(cardData.statsValues) ? cardData.statsValues[index] : undefined;
         return Number.isFinite(rawValue) ? rawValue : 0;
     });
-    const computedTotalScore = normalizedStats.reduce((sum, value) => sum + value, 0);
+    const backendTotalScore = Number(cardData.totalScore);
+    const backendScore = Number.isFinite(backendTotalScore) ? backendTotalScore : 0;
+    const backendScoreTier = Number.isFinite(Number(cardData.totalTier))
+        ? Number(cardData.totalTier)
+        : null;
 
     if (cardElement) {
-        updateOrnateGameCardScore(cardElement, computedTotalScore);
+        updateOrnateGameCardScore(cardElement, backendScore, backendScoreTier);
         cardElement.dataset.filterTitle = getCardTitle(cardData);
         cardElement.dataset.filterPublisher = cardData.publisher || '';
         cardElement.dataset.filterGenre = cardData.genre || '';
         cardElement.dataset.filterYear = cardData.releaseYear || '';
-        cardElement.dataset.filterScore = String(computedTotalScore);
+        cardElement.dataset.filterScore = String(backendScore);
+        cardElement.dataset.filterTier = backendScoreTier === null ? '' : String(backendScoreTier);
     }
-    const matchedScoreTier = getTierFromTotalScore(computedTotalScore);
 
-    const gamePageUrl = buildGamePageUrl(cardData, computedTotalScore, normalizedStats, matchedScoreTier);
+    const gamePageUrl = buildGamePageUrl(cardData, backendScore, normalizedStats, backendScoreTier);
     if (cardElement) {
         cardElement.setAttribute('role', 'link');
         cardElement.setAttribute('tabindex', '0');
@@ -502,9 +517,12 @@ function createGameCard(cardData) {
 
     /* Set VEGAS stat values */
     const statValueElements = cardClone.querySelectorAll('.game-stat-value');
+    const pillarMaxes = Array.isArray(cardData.pillarMaxes)
+        ? cardData.pillarMaxes
+        : [25, 25, 10, 10, 30];
     statValueElements.forEach((element, index) => {
         const statValue = normalizedStats[index];
-        const statMaxValue = getStatMaxValue(index);
+        const statMaxValue = Number(pillarMaxes[index] || getStatMaxValue(index));
 
         element.textContent = `${statValue}/${statMaxValue}`;
     });

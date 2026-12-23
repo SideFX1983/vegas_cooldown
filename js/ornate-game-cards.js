@@ -39,11 +39,13 @@ function renderOrnateGameCardTitle(titleElement, title) {
     }
 }
 
-function updateOrnateGameCardScore(cardElement, totalScore) {
+function updateOrnateGameCardScore(cardElement, totalScore, suppliedTier) {
     if (!cardElement || !Number.isFinite(totalScore)) return null;
 
     const roundedScore = Math.round(totalScore);
-    const tier = getTierFromTotalScore(roundedScore);
+    const tier = Number.isFinite(Number(suppliedTier))
+        ? Number(suppliedTier)
+        : null;
     const frameClasses = [
         'card-frame-gold',
         'card-frame-platinum',
@@ -53,7 +55,9 @@ function updateOrnateGameCardScore(cardElement, totalScore) {
     ];
 
     cardElement.classList.remove(...frameClasses);
-    cardElement.classList.add(getOrnateCardFrameClass(roundedScore));
+    cardElement.classList.add(tier
+        ? getOrnateCardFrameClassByTier(tier)
+        : 'card-frame-crimson');
 
     const scoreElement = cardElement.querySelector('.game-score');
     if (scoreElement) scoreElement.textContent = `${roundedScore}/100`;
@@ -76,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.ornate-game-card').forEach(cardElement => {
         const score = Number.parseFloat(cardElement.querySelector('.game-score')?.textContent || '');
-        updateOrnateGameCardScore(cardElement, score);
+        const suppliedTier = Number(cardElement.dataset.filterTier || cardElement.querySelector('.game-tier-label')?.textContent?.match(/\d+/)?.[0]);
+        updateOrnateGameCardScore(cardElement, score, suppliedTier);
     });
 });
