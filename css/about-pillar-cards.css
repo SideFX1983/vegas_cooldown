@@ -82,8 +82,8 @@
 
 .about-pillar-collapsed .pillar-points.tier-1,
 .about-pillar-expanded .pillar-points.tier-1 {
-    background: color-mix(in srgb, var(--score-brown) 82%, transparent);
-    box-shadow: 0 0 10px color-mix(in srgb, var(--score-brown) 50%, transparent);
+    background: color-mix(in srgb, var(--score-crimson) 82%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--score-crimson) 50%, transparent);
 }
 
 .about-pillar-collapsed .pillar-points {
@@ -229,8 +229,8 @@
 }
 
 .game-benchmark-list .criterion-tier-1 {
-    color: var(--score-brown) !important;
-    text-shadow: 0 0 8px color-mix(in srgb, var(--score-brown) 50%, transparent);
+    color: var(--score-crimson) !important;
+    text-shadow: 0 0 8px color-mix(in srgb, var(--score-crimson) 50%, transparent);
 }
 
 .about-pillar-collapsed .game-benchmark-list {

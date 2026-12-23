@@ -328,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function selectBenchmarkEntry(data) {
         if (!Array.isArray(data)) return data || {};
-        const requestedName = params.get('title') || params.get('page');
+        const requestedName = params.get('slug') || params.get('title') || params.get('page');
         const requestedIdentifier = normalizeGameIdentifier(requestedName);
         const match = data.find(entry => (
             normalizeGameIdentifier(entry?.game?.name) === requestedIdentifier ||
@@ -337,8 +337,22 @@ document.addEventListener('DOMContentLoaded', () => {
         return match || (requestedIdentifier ? {} : (data[0] || {}));
     }
 
+    function resolveBenchmarkDataPath(dataValue) {
+        if (!dataValue) return defaultDataPath;
+        const filename = String(dataValue)
+            .split(/[\\/]/)
+            .filter(Boolean)
+            .pop()
+            ?.split(/[?#]/)[0];
+        const dataPath = filename ? `json/${filename}` : '';
+        if (!benchmarkDataPaths.includes(dataPath)) {
+            throw new Error(`Unsupported benchmark data source: ${dataValue}`);
+        }
+        return dataPath;
+    }
+
     async function findBenchmarkEntry() {
-        const requestedName = params.get('title') || params.get('page');
+        const requestedName = params.get('slug') || params.get('title') || params.get('page');
         const requestedIdentifier = normalizeGameIdentifier(requestedName);
         if (!requestedIdentifier) return null;
 
@@ -736,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function applyUrlOverrides() {
         if (jsonDataLoaded) return;
 
-        const pageTitle = params.get('page') || params.get('title');
+        const pageTitle = params.get('page') || params.get('title') || params.get('slug');
         if (pageTitle) {
             document.title = `${pageTitle} | V.E.G.A.S. Cooldown Benchmark`;
         }
@@ -787,11 +801,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function initializeData() {
-        const hasUrlData = params.has('title') || params.has('page') || params.has('valuesFinding');
+        const hasUrlData = params.has('slug') || params.has('title') || params.has('page') || params.has('valuesFinding');
 
         if (!hasUrlData || params.has('data')) {
             try {
-                const dataPath = params.get('data') || defaultDataPath;
+                const dataPath = resolveBenchmarkDataPath(params.get('data'));
                 const response = await fetch(withJsonCacheBust(dataPath));
                 if (!response.ok) throw new Error(`Failed to load ${dataPath}`);
                 const data = await response.json();

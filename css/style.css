@@ -15,11 +15,11 @@
     --score-orange: #FB5607;
     --score-purple: #8338EC;
     --score-blue: #3A86FF;
-    --score-brown: #4A2E21;
+    --score-crimson: #B23A4B;
 
     --color-azure-blue: var(--score-blue);
     --color-blue-violet: var(--score-purple);
-    --color-neon-pink: var(--score-brown);
+    --color-neon-pink: var(--score-crimson);
     --color-blaze-orange: var(--score-orange);
     --color-amber-gold: var(--score-gold);
 }
@@ -143,7 +143,7 @@ main {
 /* --- Colors & Labels --- */
 .letter { color: inherit; text-shadow: none; }
 .bonus { color: var(--score-gold); font-weight: bold; }
-.penalty { color: var(--score-brown); font-weight: bold; text-shadow: 0 0 8px color-mix(in srgb, var(--score-brown) 40%, transparent); }
+.penalty { color: var(--score-crimson); font-weight: bold; text-shadow: 0 0 8px color-mix(in srgb, var(--score-crimson) 40%, transparent); }
 
 
 
@@ -345,12 +345,12 @@ main {
     text-shadow: 0 0 8px rgba(251, 86, 7, 0.4);
 }
 .points-n20, .points-m20 { 
-    color: var(--score-brown);
+    color: var(--score-crimson);
     font-weight: bold; 
     text-shadow: 0 0 8px rgba(255, 190, 11, 0.4);
 }
 .points-n100, .points-m100 { 
-    color: var(--score-brown);
+    color: var(--score-crimson);
     font-weight: bold; 
     text-shadow: 0 0 8px rgba(255, 190, 11, 0.4);
 }
@@ -381,4 +381,4 @@ main {
 .criterion-tier-4 { color: var(--score-orange) !important; }
 .criterion-tier-3 { color: var(--score-purple) !important; }
 .criterion-tier-2 { color: var(--score-blue) !important; }
-.criterion-tier-1 { color: var(--score-brown) !important; }
+.criterion-tier-1 { color: var(--score-crimson) !important; }

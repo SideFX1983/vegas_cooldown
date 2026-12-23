@@ -161,24 +161,9 @@ function getStatMaxValue(statIndex) {
     return Number.isFinite(max) ? max : 0;
 }
 
-function parseJsonObjectSequence(rawText) {
-    const trimmed = String(rawText || '').trim();
-    if (!trimmed) return [];
-
-    try {
-        const parsed = JSON.parse(trimmed);
-        return Array.isArray(parsed) ? parsed : [parsed];
-    } catch (_error) {
-        const wrapped = `[${trimmed}]`;
-        const parsedWrapped = JSON.parse(wrapped);
-        return Array.isArray(parsedWrapped) ? parsedWrapped : [];
-    }
-}
-
 function toCardDataFromBenchmarkEntry(entry, sourcePath = '') {
     const game = entry?.game || {};
     const assets = entry?.assets || {};
-    const content = entry?.content || {};
     const pillars = entry?.scores?.pillars || {};
     const total = entry?.scores?.total || {};
 
@@ -195,6 +180,7 @@ function toCardDataFromBenchmarkEntry(entry, sourcePath = '') {
         imageAlt: assets.card_image_alt || game.name || 'Game art',
         titlePrefix: '',
         titleText: game.name || 'Unknown Game',
+        slug: game.slug || '',
         publisher: game.publisher || 'Unknown Publisher',
         genre: game.genre || 'Unknown Genre',
         releaseYear: String(game.release_year || ''),
@@ -209,16 +195,7 @@ function toCardDataFromBenchmarkEntry(entry, sourcePath = '') {
             Number(pillars?.standards?.max || 30)
         ],
         sourcePath,
-        description: content.short_description || '',
-        statsValues,
-        scores: [
-            { label: 'values', value: `${statsValues[0]}/25`, text: content.values_findings || '' },
-            { label: 'ethics', value: `${statsValues[1]}/25`, text: content.ethics_findings || '' },
-            { label: 'gameplay', value: `${statsValues[2]}/10`, text: content.gameplay_findings || '' },
-            { label: 'accessibility', value: `${statsValues[3]}/10`, text: content.accessibility_findings || '' },
-            { label: 'standards', value: `${statsValues[4]}/30`, text: content.standards_findings || '' },
-        ],
-        notes: content.reviewer_notes || content.short_description || '',
+        statsValues
     };
 }
 
@@ -322,10 +299,7 @@ function renderCarouselLoadError(carouselsStack, error) {
 function cloneCardData(data) {
     return {
         ...data,
-        statsValues: Array.isArray(data.statsValues) ? [...data.statsValues] : [],
-        scores: Array.isArray(data.scores)
-            ? data.scores.map(score => ({ ...score }))
-            : []
+        statsValues: Array.isArray(data.statsValues) ? [...data.statsValues] : []
     };
 }
 
@@ -334,109 +308,18 @@ function getComputedTotalScoreFromCardData(cardData) {
     return Number.isFinite(backendScore) ? backendScore : 0;
 }
 
-function parseScoreValuePair(valueText) {
-    if (!valueText) return null;
-    const match = String(valueText).trim().match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
-    if (!match) return null;
-
-    return {
-        score: match[1],
-        max: match[2],
-        raw: `${match[1]}/${match[2]}`
-    };
-}
-
 function getCardTitle(cardData) {
     return `${cardData.titlePrefix || ''}${cardData.titleText || ''}`.trim();
 }
 
-function buildGamePageUrl(cardData, backendTotalScore, normalizedStats, backendScoreTier) {
+function buildGamePageUrl(cardData) {
     const gameUrl = new URL('game.html', window.location.href);
     const searchParams = gameUrl.searchParams;
 
-    const cardTitle = getCardTitle(cardData);
-    const score = Number.isFinite(backendTotalScore) ? backendTotalScore : 0;
-
-    if (cardTitle) {
-        searchParams.set('title', cardTitle);
-        searchParams.set('page', cardTitle);
-    }
-
-    searchParams.set('publisher', cardData.publisher || '');
-    searchParams.set('genre', cardData.genre || '');
-    searchParams.set('year', cardData.releaseYear || '');
-    searchParams.set('description', cardData.description || '');
-    searchParams.set('notes', cardData.notes || cardData.description || '');
-    searchParams.set('image', cardData.imageSrc || '');
-    searchParams.set('imageAlt', cardData.imageAlt || cardTitle || 'Game art');
-    searchParams.set('score', String(score));
+    if (cardData.slug) searchParams.set('slug', cardData.slug);
     if (cardData.sourcePath) {
-        searchParams.set('data', cardData.sourcePath);
+        searchParams.set('data', getFilenameFromPath(cardData.sourcePath));
     }
-
-    if (Number.isFinite(backendScoreTier)) {
-        searchParams.set('tier', String(backendScoreTier));
-    }
-
-    const defaultPillarPoints = {
-        pointsV: String(normalizedStats[0] ?? 0),
-        pointsE: String(normalizedStats[1] ?? 0),
-        pointsG: String(normalizedStats[2] ?? 0),
-        pointsA: String(normalizedStats[3] ?? 0),
-        pointsS: String(normalizedStats[4] ?? 0)
-    };
-
-    const findingsByLabel = {
-        values: '',
-        ethics: '',
-        gameplay: '',
-        accessibility: '',
-        standards: ''
-    };
-
-    (cardData.scores || []).forEach(scoreEntry => {
-        const label = String(scoreEntry.label || '').trim().toLowerCase();
-        const parsedValue = parseScoreValuePair(scoreEntry.value);
-
-        if (label === 'values') {
-            if (parsedValue) defaultPillarPoints.pointsV = parsedValue.raw;
-            findingsByLabel.values = scoreEntry.text || findingsByLabel.values;
-            return;
-        }
-
-        if (label === 'ethics') {
-            if (parsedValue) defaultPillarPoints.pointsE = parsedValue.raw;
-            findingsByLabel.ethics = scoreEntry.text || findingsByLabel.ethics;
-            return;
-        }
-
-        if (label === 'gameplay') {
-            if (parsedValue) defaultPillarPoints.pointsG = parsedValue.raw;
-            findingsByLabel.gameplay = scoreEntry.text || findingsByLabel.gameplay;
-            return;
-        }
-
-        if (label === 'accessibility') {
-            if (parsedValue) defaultPillarPoints.pointsA = parsedValue.raw;
-            findingsByLabel.accessibility = scoreEntry.text || findingsByLabel.accessibility;
-            return;
-        }
-
-        if (label === 'standards') {
-            if (parsedValue) defaultPillarPoints.pointsS = parsedValue.raw;
-            findingsByLabel.standards = scoreEntry.text || findingsByLabel.standards;
-        }
-    });
-
-    Object.entries(defaultPillarPoints).forEach(([key, value]) => {
-        searchParams.set(key, value);
-    });
-
-    if (findingsByLabel.values) searchParams.set('valuesFinding', findingsByLabel.values);
-    if (findingsByLabel.ethics) searchParams.set('ethicsFinding', findingsByLabel.ethics);
-    if (findingsByLabel.gameplay) searchParams.set('gameplayFinding', findingsByLabel.gameplay);
-    if (findingsByLabel.accessibility) searchParams.set('accessibilityFinding', findingsByLabel.accessibility);
-    if (findingsByLabel.standards) searchParams.set('standardsFinding', findingsByLabel.standards);
 
     return gameUrl.toString();
 }
@@ -499,7 +382,7 @@ function createGameCard(cardData) {
         cardElement.dataset.filterTier = backendScoreTier === null ? '' : String(backendScoreTier);
     }
 
-    const gamePageUrl = buildGamePageUrl(cardData, backendScore, normalizedStats, backendScoreTier);
+    const gamePageUrl = buildGamePageUrl(cardData);
     if (cardElement) {
         cardElement.setAttribute('role', 'link');
         cardElement.setAttribute('tabindex', '0');

@@ -86,14 +86,6 @@ SOLUTION: css/utilities.css (single definition)
 
 ### Event Handling Patterns
 ```
-bindScrollablePills()       ← filter-block.js (300+ lines)
-│
-├─ Mouse events handling
-├─ Pointer events handling  
-├─ Drag state management
-└─ Could be reused elsewhere
-
-SOLUTION: utils/scroll-utils.js (ScrollDragController class)
 ```
 
 ### Media Query Inconsistency
@@ -247,10 +239,6 @@ reviews-color-mapping.js    🔴 REFACTOR
 ├─ Should import from config
 └─ Move to config/tier-config.js
 
-reviews-parallax.js         ✅ GOOD - Leave as-is
-├─ Simple animation logic
-└─ No issues
-
 see-more.js                 ✅ GOOD - Leave as-is
 ├─ Clean card behavior
 └─ No duplicates
@@ -294,10 +282,6 @@ game-layout.css             🟡 CLEANUP
 reviews-carousel.css        ✅ GOOD
 ├─ Well-organized
 └─ No major issues
-
-reviews-parallax.css        ✅ GOOD
-├─ Simple, focused
-└─ No duplicates
 
 filter-block.css            ✅ GOOD
 ├─ Clean implementation

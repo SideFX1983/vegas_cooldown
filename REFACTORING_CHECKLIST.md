@@ -112,7 +112,6 @@
 [ ] Check all remaining CSS files:
     [ ] game-cards-small.css - import variables
     [ ] game-layout.css - import variables
-    [ ] reviews-parallax.css - import variables
     [ ] filter-block.css - import variables
 ```
 

@@ -113,7 +113,6 @@ Vegas/
 │   ├── game-layout.js
 │   ├── reviews-carousel.js        # REFACTOR: Use services instead
 │   ├── reviews-color-mapping.js   # REFACTOR: Move to config/
-│   ├── reviews-parallax.js
 │   ├── see-more.js
 │   └── spotlight.js
 │
@@ -138,7 +137,6 @@ Vegas/
 │   ├── game-cards-small.css
 │   ├── game-layout.css            # REFACTOR: Extract animations
 │   ├── reviews-carousel.css
-│   ├── reviews-parallax.css
 │   └── filter-block.css
 │
 └── [other directories stay the same]
@@ -257,7 +255,6 @@ Vegas/
 - `normalizeFilterValue()` → `utils/genre-utils.js`
 - `getGenreValues()` → `utils/genre-utils.js`
 - `cardMatchesGenre()` → `utils/genre-utils.js`
-- `bindScrollablePills()` → `utils/scroll-utils.js`
 
 **Keep in filter-block.js:**
 - DOM event binding for filter UI

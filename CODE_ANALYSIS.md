@@ -138,52 +138,6 @@ export function getTierColor(tier) {
 
 ### 1.2 MODERATE ISSUES
 
-#### **Event Handling Pattern Duplication** ⚠️ MEDIUM
-**Location:** `filter-block.js` (lines 88-170)  
-**Problem:** The pointer/mouse drag logic is quite complex and bound to specific selectors:
-```javascript
-function bindScrollablePills(scroller) {
-    let isPressed = false;
-    let isDragging = false;
-    let startX = 0;
-    let startScrollLeft = 0;
-
-    function startPress(clientX) { /* ... */ }
-    function dragTo(clientX) { /* ... */ }
-    function stopDragging() { /* ... */ }
-
-    scroller.addEventListener('pointerdown', event => { /* ... */ });
-    scroller.addEventListener('pointermove', event => { /* ... */ });
-    scroller.addEventListener('pointerup', event => { /* ... */ });
-    scroller.addEventListener('mousedown', event => { /* ... */ });
-    document.addEventListener('mousemove', event => { /* ... */ });
-}
-```
-
-**Issue:** 
-- This pattern could be reused in other scrollable containers
-- Complex state management could cause bugs
-- Hard to test in isolation
-
-**Recommendation:**
-Extract to `utils/scroll-utils.js`:
-```javascript
-export class ScrollDragController {
-    constructor(element) {
-        this.element = element;
-        this.state = { isPressed: false, isDragging: false, startX: 0, startScrollLeft: 0 };
-        this.bindEvents();
-    }
-    
-    bindEvents() { /* ... */ }
-    startPress(clientX) { /* ... */ }
-    dragTo(clientX) { /* ... */ }
-    stopDragging() { /* ... */ }
-}
-```
-
----
-
 #### **Type Checking Patterns Repeated** ⚠️ MEDIUM
 **Location:** `game-data.js`, `reviews-color-mapping.js`, `filter-block.js`  
 **Problem:** Similar validation patterns across multiple files:
@@ -263,8 +217,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!aboutGrid) return;
 });
 
-// reviews-parallax.js - also wrapped
-document.addEventListener('DOMContentLoaded', initializeReviewsParallaxBackground);
 ```
 
 **Issue:** Inconsistent timing means some initialization might fail if called too early
@@ -297,10 +249,6 @@ export function queryAllSafe(selector, root = document) {
 **Location:** Throughout JS files  
 **Problem:** Magic values scattered in code:
 ```javascript
-// reviews-parallax.js
-const REVIEWS_TILE_WIDTH = 63;
-const REVIEWS_TILE_HEIGHT = 95;
-const REVIEWS_TILE_GAP = 100;
 const CAROUSEL_CONFIG = { CARDS_PER_CAROUSEL: 10 };
 
 // filter-block.js
@@ -650,7 +598,6 @@ css/
 ├── game-cards-small.css         (Small variant)
 ├── game-layout.css              (Game page layout)
 ├── reviews-carousel.css         (Carousel layout)
-├── reviews-parallax.css         (Parallax background)
 └── filter-block.css             (Filter panel)
 ```
 
@@ -1135,7 +1082,6 @@ import { BENCHMARK_CRITERIA } from '../config/criteria-config.js';
 | `game-layout.js` | ✅ Solid | Low | Leave as-is |
 | `reviews-carousel.js` | ⚠️ Global state, configs | High | Extract: game-data-service.js |
 | `reviews-color-mapping.js` | ⚠️ Duplicates colors | High | Consolidate to config/tier-config.js |
-| `reviews-parallax.js` | ✅ Solid | Low | Leave as-is |
 | `see-more.js` | ✅ Solid | Low | Leave as-is |
 | `spotlight.js` | ✅ Solid | Low | Leave as-is |
 
@@ -1150,7 +1096,6 @@ import { BENCHMARK_CRITERIA } from '../config/criteria-config.js';
 | `game-cards-small.css` | ✅ Good variant | Low | Leave as-is |
 | `game-layout.css` | ⚠️ Mixed concerns | Low | Organize by layout type |
 | `reviews-carousel.css` | ✅ Good | Low | Leave as-is |
-| `reviews-parallax.css` | ✅ Good | Low | Leave as-is |
 | `filter-block.css` | ✅ Good | Low | Leave as-is |
 
 ---
