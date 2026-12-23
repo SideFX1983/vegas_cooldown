@@ -42,7 +42,6 @@ function renderOrnateGameCardTitle(titleElement, title) {
 function updateOrnateGameCardScore(cardElement, totalScore, suppliedTier) {
     if (!cardElement || !Number.isFinite(totalScore)) return null;
 
-    const roundedScore = Math.round(totalScore);
     const tier = Number.isFinite(Number(suppliedTier))
         ? Number(suppliedTier)
         : null;
@@ -60,7 +59,7 @@ function updateOrnateGameCardScore(cardElement, totalScore, suppliedTier) {
         : 'card-frame-crimson');
 
     const scoreElement = cardElement.querySelector('.game-score');
-    if (scoreElement) scoreElement.textContent = `${roundedScore}/100`;
+    if (scoreElement) scoreElement.textContent = `${totalScore}/100`;
 
     const tierLabelElement = cardElement.querySelector('.game-tier-label');
     const tierStarsElement = cardElement.querySelector('.game-tier-stars');

@@ -3,6 +3,18 @@
 document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const defaultDataPath = 'json/metroidvania_games_v1.06.json';
+    const benchmarkDataPaths = [
+        'json/beat_em_up_games_v1.06.json',
+        'json/city_builder_games_v1.06.json',
+        'json/first_person_shooter_games_v1.06.json',
+        'json/management_simulation_games_v1.06.json',
+        'json/metroidvania_games_v1.06.json',
+        'json/puzzle_strategy_games_v1.06.json',
+        'json/racing_games_v1.06.json',
+        'json/rpg_games_v1.06.json',
+        'json/rts_games_v1.06.json'
+    ];
+    let jsonDataLoaded = false;
     const fallbackImagePath = 'img/vegas_logo.png';
 
     function withJsonCacheBust(path) {
@@ -310,6 +322,44 @@ document.addEventListener('DOMContentLoaded', () => {
         if (altValue) element.alt = altValue;
     }
 
+    function normalizeGameIdentifier(value) {
+        return String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
+    }
+
+    function selectBenchmarkEntry(data) {
+        if (!Array.isArray(data)) return data || {};
+        const requestedName = params.get('title') || params.get('page');
+        const requestedIdentifier = normalizeGameIdentifier(requestedName);
+        const match = data.find(entry => (
+            normalizeGameIdentifier(entry?.game?.name) === requestedIdentifier ||
+            normalizeGameIdentifier(entry?.game?.slug) === requestedIdentifier
+        ));
+        return match || (requestedIdentifier ? {} : (data[0] || {}));
+    }
+
+    async function findBenchmarkEntry() {
+        const requestedName = params.get('title') || params.get('page');
+        const requestedIdentifier = normalizeGameIdentifier(requestedName);
+        if (!requestedIdentifier) return null;
+
+        const datasets = await Promise.all(benchmarkDataPaths.map(async path => {
+            const response = await fetch(withJsonCacheBust(path));
+            if (!response.ok) throw new Error(`Failed to load ${path}`);
+            const entries = await response.json();
+            if (!Array.isArray(entries)) throw new Error(`Expected ${path} to contain an array`);
+            return { path, entries };
+        }));
+
+        for (const { entries } of datasets) {
+            const match = entries.find(entry => (
+                normalizeGameIdentifier(entry?.game?.name) === requestedIdentifier ||
+                normalizeGameIdentifier(entry?.game?.slug) === requestedIdentifier
+            ));
+            if (match) return match;
+        }
+        return null;
+    }
+
     function getCriterionScores(pillarKey, text) {
         const scores = new Map();
         if (!text) return scores;
@@ -586,14 +636,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return { score, max };
     }
 
-    function setGameCardStats(statsValues) {
+    function setGameCardStats(statsValues, maxValues = [25, 25, 10, 10, 30]) {
         const statValueElements = document.querySelectorAll('.ornate-game-card .game-stat-value');
         if (!statValueElements.length) return;
 
-        const maxValues = [25, 25, 10, 10, 30];
         statValueElements.forEach((element, index) => {
-            const statValue = Number(statsValues[index] || 0);
-            const maxValue = maxValues[index] || 0;
+            const statValue = statsValues[index] ?? 0;
+            const maxValue = maxValues[index] ?? 0;
             element.textContent = `${statValue}/${maxValue}`;
         });
     }
@@ -619,12 +668,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function syncGameCardStatsFromPillars() {
         const pointElements = document.querySelectorAll('.game-pillar-list .game-pillar-score');
-        const statsValues = Array.from(pointElements).map(pointElement => parsePillarScore(pointElement.textContent)?.score);
-        setGameCardStats(statsValues);
+        const parsedScores = Array.from(pointElements).map(pointElement => parsePillarScore(pointElement.textContent));
+        setGameCardStats(
+            parsedScores.map(parsed => parsed?.score),
+            parsedScores.map(parsed => parsed?.max)
+        );
     }
 
     function mapFromJsonData(data) {
-        const benchmarkEntry = Array.isArray(data) ? (data[0] || {}) : (data || {});
+        const benchmarkEntry = selectBenchmarkEntry(data);
         const game = benchmarkEntry?.game || {};
         const assets = benchmarkEntry?.assets || {};
         const content = benchmarkEntry?.content || {};
@@ -665,6 +717,12 @@ document.addEventListener('DOMContentLoaded', () => {
             pillars?.gameplay?.score,
             pillars?.accessibility?.score,
             pillars?.standards?.score
+        ], [
+            pillars?.values?.max,
+            pillars?.ethics?.max,
+            pillars?.gameplay?.max,
+            pillars?.accessibility?.max,
+            pillars?.standards?.max
         ]);
 
         renderBenchmarkMatchesForData(benchmarkEntry);
@@ -672,9 +730,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Number.isFinite(total.score)) {
             updateOrnateGameCardScore(document.querySelector('.ornate-game-card'), total.score, total.tier);
         }
+        jsonDataLoaded = true;
     }
 
     function applyUrlOverrides() {
+        if (jsonDataLoaded) return;
+
         const pageTitle = params.get('page') || params.get('title');
         if (pageTitle) {
             document.title = `${pageTitle} | V.E.G.A.S. Cooldown Benchmark`;
@@ -715,51 +776,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (rawScore) {
             const parsedScore = Number.parseFloat(rawScore);
             if (Number.isFinite(parsedScore)) {
-                const scoreValue = Math.max(0, Math.min(100, parsedScore));
                 const suppliedTier = Number.parseInt(params.get('tier'), 10);
                 updateOrnateGameCardScore(
                     document.querySelector('.ornate-game-card'),
-                    scoreValue,
+                    parsedScore,
                     Number.isFinite(suppliedTier) ? suppliedTier : null
                 );
             }
         }
-    }
-
-    function applyGenreBackgroundTheme() {
-        const descriptionBlock = document.querySelector('.game-detail-block');
-        if (!descriptionBlock) return;
-
-        const genreText = (
-            params.get('genre') ||
-            document.querySelector('.genre-line .meta-value')?.textContent ||
-            ''
-        ).trim();
-
-        const genreKey = String(genreText).toLowerCase();
-        const backgroundThemes = {
-            racing: 'img/arcade-racing-bg.png',
-            'arcade racing': 'img/arcade-racing-bg.png'
-        };
-
-        const matchedTheme = Object.entries(backgroundThemes).find(([key]) => genreKey.includes(key));
-
-        if (!matchedTheme) {
-            descriptionBlock.style.backgroundImage = '';
-            descriptionBlock.style.backgroundColor = '';
-            descriptionBlock.style.backgroundSize = '';
-            descriptionBlock.style.backgroundPosition = '';
-            descriptionBlock.style.backgroundRepeat = '';
-            descriptionBlock.style.backgroundAttachment = '';
-            return;
-        }
-
-        descriptionBlock.style.backgroundColor = 'transparent';
-        descriptionBlock.style.backgroundImage = `url('${matchedTheme[1]}')`;
-        descriptionBlock.style.backgroundSize = 'auto';
-        descriptionBlock.style.backgroundPosition = 'top center';
-        descriptionBlock.style.backgroundRepeat = 'no-repeat';
-        descriptionBlock.style.backgroundAttachment = 'scroll';
     }
 
     async function initializeData() {
@@ -773,15 +797,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await response.json();
                 mapFromJsonData(data);
             } catch (error) {
-                // Keep page usable even when JSON cannot be loaded (e.g. opened via file://).
-                console.warn(error);
+                console.error('Unable to load game benchmark data.', error);
+            }
+        } else {
+            try {
+                const benchmarkEntry = await findBenchmarkEntry();
+                if (benchmarkEntry) {
+                    mapFromJsonData(benchmarkEntry);
+                }
+            } catch (error) {
+                console.error('Unable to find game benchmark data for this page.', error);
             }
         }
 
         applyUrlOverrides();
         applyPillarTiers();
         syncGameCardStatsFromPillars();
-        applyGenreBackgroundTheme();
     }
 
     initializeData();

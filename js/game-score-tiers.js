@@ -1,29 +1,5 @@
 /* Shared score-tier and criterion mapping helpers. */
 
-function getTierFromTotalScore(totalScore) {
-    if (!Number.isFinite(totalScore)) return null;
-
-    if (totalScore >= 95) return 5;
-    if (totalScore >= 85) return 4;
-    if (totalScore >= 75) return 3;
-    if (totalScore >= 41) return 2;
-    if (totalScore < 41) return 1;
-
-    return null;
-}
-
-function getOrnateCardFrameClass(totalScore) {
-    const frameByTier = {
-        5: 'card-frame-gold',
-        4: 'card-frame-platinum',
-        3: 'card-frame-violet',
-        2: 'card-frame-emerald',
-        1: 'card-frame-crimson'
-    };
-
-    return frameByTier[getTierFromTotalScore(totalScore)] || 'card-frame-crimson';
-}
-
 function getOrnateCardFrameClassByTier(tier) {
     const frameByTier = {
         5: 'card-frame-gold',

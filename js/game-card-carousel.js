@@ -355,9 +355,7 @@ function buildGamePageUrl(cardData, backendTotalScore, normalizedStats, backendS
     const searchParams = gameUrl.searchParams;
 
     const cardTitle = getCardTitle(cardData);
-    const safeScore = Number.isFinite(backendTotalScore)
-        ? Math.max(0, Math.min(100, backendTotalScore))
-        : 0;
+    const score = Number.isFinite(backendTotalScore) ? backendTotalScore : 0;
 
     if (cardTitle) {
         searchParams.set('title', cardTitle);
@@ -371,7 +369,10 @@ function buildGamePageUrl(cardData, backendTotalScore, normalizedStats, backendS
     searchParams.set('notes', cardData.notes || cardData.description || '');
     searchParams.set('image', cardData.imageSrc || '');
     searchParams.set('imageAlt', cardData.imageAlt || cardTitle || 'Game art');
-    searchParams.set('score', String(Math.round(safeScore)));
+    searchParams.set('score', String(score));
+    if (cardData.sourcePath) {
+        searchParams.set('data', cardData.sourcePath);
+    }
 
     if (Number.isFinite(backendScoreTier)) {
         searchParams.set('tier', String(backendScoreTier));
