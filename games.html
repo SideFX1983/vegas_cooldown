@@ -7,17 +7,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=json-all-files-20260918-premium">
     <link rel="stylesheet" href="css/navbar.css?v=json-all-files-20260918-premium">
-    <link rel="stylesheet" href="css/game-cards.css?v=json-all-files-20260918-premium">
-    <link rel="stylesheet" href="css/game-cards-small.css?v=json-all-files-20260918-premium">
-    <link rel="stylesheet" href="css/reviews-carousel.css?v=json-all-files-20260918-premium">
+    <link rel="stylesheet" href="css/game-card-carousel.css?v=shared-ornate-cards-2">
     <link rel="stylesheet" href="css/reviews-parallax.css?v=json-all-files-20260918-premium">
     <link rel="stylesheet" href="css/filter-block.css?v=json-all-files-20260918-premium">
+    <link rel="stylesheet" href="css/ornate-game-cards.css?v=shared-ornate-cards-2">
 </head>
 <body data-page="games">
 
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html"><img src="img/vegas_logo_small.png" class="nav-logo" alt="Vegas Logo"></a>
+            <a href="index.html"><img src="img/logo.webp" class="nav-logo" alt="V.E.G.A.S. logo"></a>
             <div class="nav-drawer" id="nav-drawer">
                 <ul class="nav-links" id="nav-menu">
                     <li><a href="about.html">About</a></li>
@@ -94,19 +93,19 @@
             <div class="carousels-stack" id="carousels-stack">
                 <section class="carousel-section">
                     <h2 class="carousel-title">Recently Added</h2>
-                    <div class="about-grid horizontalScroller_list"></div>
+                    <div class="game-card-carousel"></div>
                 </section>
                 <section class="carousel-section">
                     <h2 class="carousel-title">Coming Soon</h2>
-                    <div class="about-grid horizontalScroller_list"></div>
+                    <div class="game-card-carousel"></div>
                 </section>
                 <section class="carousel-section">
                     <h2 class="carousel-title">TOP 10 All-Time Games</h2>
-                    <div class="about-grid horizontalScroller_list"></div>
+                    <div class="game-card-carousel"></div>
                 </section>
                 <section class="carousel-section">
                     <h2 class="carousel-title">Worst 10 All-Time Games</h2>
-                    <div class="about-grid horizontalScroller_list"></div>
+                    <div class="game-card-carousel"></div>
                 </section>
             </div>
         </div>
@@ -115,7 +114,7 @@
     <!-- Card Template: Single reusable card structure -->
     <!-- Edit this template to change all card styles/layouts -->
     <template id="game-card-template">
-        <div class="game-card-collapsed collapsed">
+        <div class="ornate-game-card">
             <div class="thumbnail-slot">
                 <img src="" alt="" class="game-thumbnail">
             </div>
@@ -130,44 +129,37 @@
                     <div class="game-score-panel">
                         <div class="card-score-row">
                             <p class="game-score"></p>
-                        </div>
-                        <div class="score-meter" aria-hidden="true">
-                            <span class="score-meter-fill"></span>
+                            <span class="game-tier"><span class="game-tier-label"></span><span class="game-tier-stars" aria-hidden="true"></span></span>
                         </div>
                     </div>
-                </div>
-
-                <div class="game-description-panel">
-                    <p class="card-description game-description"></p>
                 </div>
 
                 <div class="game-stats-panel" aria-label="VEGAS stats">
                     <div class="game-stats-grid">
                         <div class="game-stat">
+                            <span class="game-stat-label">Values</span>
                             <span class="game-stat-value">0</span>
                         </div>
                         <div class="game-stat">
+                            <span class="game-stat-label">Ethics</span>
                             <span class="game-stat-value">0</span>
                         </div>
                         <div class="game-stat">
+                            <span class="game-stat-label">Gameplay</span>
                             <span class="game-stat-value">0</span>
                         </div>
                         <div class="game-stat">
+                            <span class="game-stat-label">Accessibility</span>
                             <span class="game-stat-value">0</span>
                         </div>
                         <div class="game-stat">
+                            <span class="game-stat-label">Standards</span>
                             <span class="game-stat-value">0</span>
                         </div>
                     </div>
                 </div>
-
-                <div class="pillar-content">
-                    <h2><strong>Score Breakdown</strong></h2>
-                    <ul class="card-scores"></ul>
-                    <h2><strong>Reviewer Notes</strong></h2>
-                    <p class="card-notes"></p>
-                </div>
             </div>
+            <div class="game-card-frame" aria-hidden="true"></div>
         </div>
     </template>
 
@@ -177,9 +169,9 @@
 
     <script src="js/spotlight.js?v=json-all-files-20260918-premium"></script>
     <script src="js/burger-menu.js?v=json-all-files-20260918-premium"></script>
-    <script src="js/see-more.js?v=json-all-files-20260918-premium"></script>
-    <script src="js/reviews-color-mapping.js?v=json-all-files-20260918-premium"></script>
+    <script src="js/game-score-tiers.js?v=shared-ornate-cards-2"></script>
+    <script src="js/ornate-game-cards.js?v=shared-ornate-cards-2"></script>
     <script src="js/filter-block.js?v=json-all-files-20260918-premium"></script>
-    <script src="js/reviews-carousel.js?v=json-all-files-20260918-premium"></script>
+    <script src="js/game-card-carousel.js?v=shared-ornate-cards-2"></script>
 </body>
 </html>

@@ -288,7 +288,7 @@
     color: #ffffff;
 }
 
-.game-card-collapsed.is-filter-hidden,
+.ornate-game-card.is-filter-hidden,
 .carousel-section.is-filter-empty,
 .carousel-section.is-filter-hidden {
     display: none;

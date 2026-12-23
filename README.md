@@ -43,7 +43,7 @@ Then open:
 ## Data Notes
 
 - JSON files are versioned in filename form (for example, `*_v1.06.json`).
-- Game listing and detail pages use query params and JSON mapping logic from `js/reviews-carousel.js` and `js/game-data.js`.
+- The shared ornate card design and score-tier logic live in `css/ornate-game-cards.css`, `js/ornate-game-cards.js`, and `js/game-score-tiers.js`. Listing pages use `js/game-card-carousel.js`; game details use `js/game-data.js` and `js/game-breakdown.js`.
 
 ## License
 

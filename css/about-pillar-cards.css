@@ -153,13 +153,13 @@
     font-weight: 800;
     letter-spacing: 0.04em;
     line-height: 1.08;
-    color: #ffffff;
+    color: var(--heading-color, #f5dfad);
 }
 
 .about-pillar-collapsed > h2 .letter,
 .about-pillar-expanded > h2 .letter {
-    color: var(--game-name-color, #00eaff);
-    text-shadow: 0 0 10px var(--game-name-color, #00eaff);
+    color: inherit;
+    text-shadow: none;
 }
 
 .about-pillar-collapsed {

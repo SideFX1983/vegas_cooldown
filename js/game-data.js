@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const pillarSelectors = {
-        values: '.about-grid .acronym-block:nth-of-type(1) .pillar-content',
-        ethics: '.about-grid .acronym-block:nth-of-type(2) .pillar-content',
-        gameplay: '.about-grid .acronym-block:nth-of-type(3) .pillar-content',
-        accessibility: '.about-grid .acronym-block:nth-of-type(4) .pillar-content',
-        standards: '.about-grid .acronym-block:nth-of-type(5) .pillar-content'
+        values: '.game-pillar-list .game-pillar:nth-of-type(1) .game-pillar-content',
+        ethics: '.game-pillar-list .game-pillar:nth-of-type(2) .game-pillar-content',
+        gameplay: '.game-pillar-list .game-pillar:nth-of-type(3) .game-pillar-content',
+        accessibility: '.game-pillar-list .game-pillar:nth-of-type(4) .game-pillar-content',
+        standards: '.game-pillar-list .game-pillar:nth-of-type(5) .game-pillar-content'
     };
     const pillarMaxByKey = {
         pointsV: 25,
@@ -292,13 +292,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    function parseTier(value) {
-        const parsed = Number.parseInt(value, 10);
-        if (!Number.isFinite(parsed)) return null;
-        if (parsed < 1 || parsed > 5) return null;
-        return parsed;
-    }
-
     function setText(selector, value) {
         if (!value) return;
         const element = document.querySelector(selector);
@@ -488,9 +481,6 @@ document.addEventListener('DOMContentLoaded', () => {
             );
         });
 
-        if (typeof initializePillarListItemBehavior === 'function') {
-            initializePillarListItemBehavior(document.querySelector('#game-about-grid') || document);
-        }
     }
 
     function renderBenchmarkMatchesFromParams() {
@@ -515,14 +505,11 @@ document.addEventListener('DOMContentLoaded', () => {
         renderBenchmarkMatches('accessibility', params.get('accessibilityFinding'), fallbackFindings);
         renderBenchmarkMatches('standards', params.get('standardsFinding'), fallbackFindings);
 
-        if (typeof initializePillarListItemBehavior === 'function') {
-            initializePillarListItemBehavior(document.querySelector('#game-about-grid') || document);
-        }
     }
 
     function setPillarPointsFromParams() {
         const keys = ['pointsV', 'pointsE', 'pointsG', 'pointsA', 'pointsS'];
-        const pointElements = document.querySelectorAll('.about-grid .pillar-points');
+        const pointElements = document.querySelectorAll('.game-pillar-list .game-pillar-score');
 
         keys.forEach((key, index) => {
             const value = params.get(key);
@@ -562,39 +549,23 @@ document.addEventListener('DOMContentLoaded', () => {
         return { score, max };
     }
 
-    function getCardFrameClass(totalScore) {
-        if (totalScore >= 95) return 'card-frame-gold';
-        if (totalScore >= 85) return 'card-frame-orange';
-        if (totalScore >= 75) return 'card-frame-purple';
-        if (totalScore >= 41) return 'card-frame-blue';
-        return 'card-frame-brown';
-    }
-
     function setGameCardStats(statsValues) {
-        const statValueElements = document.querySelectorAll('.game-card-collapsed .game-stat-value');
+        const statValueElements = document.querySelectorAll('.ornate-game-card .game-stat-value');
         if (!statValueElements.length) return;
 
         const maxValues = [25, 25, 10, 10, 30];
         statValueElements.forEach((element, index) => {
             const statValue = Number(statsValues[index] || 0);
             const maxValue = maxValues[index] || 0;
-            const tier = getTierFromStatValue(index, statValue);
-
             element.textContent = `${statValue}/${maxValue}`;
-            element.classList.remove('tier-1', 'tier-2', 'tier-3', 'tier-4', 'tier-5');
-
-            if (tier) {
-                element.classList.add(`tier-${tier}`);
-                element.style.color = getTierColor(tier);
-            }
         });
     }
 
     function applyPillarTiers() {
-        const pillarBlocks = document.querySelectorAll('.about-grid .acronym-block');
+        const pillarBlocks = document.querySelectorAll('.game-pillar-list .game-pillar');
 
         pillarBlocks.forEach(block => {
-            const pointsElement = block.querySelector('.pillar-points');
+            const pointsElement = block.querySelector('.game-pillar-score');
             if (!pointsElement) return;
 
             const parsed = parsePillarScore(pointsElement.textContent);
@@ -606,18 +577,11 @@ document.addEventListener('DOMContentLoaded', () => {
             pointsElement.classList.remove('tier-1', 'tier-2', 'tier-3', 'tier-4', 'tier-5');
             pointsElement.classList.add(`tier-${tier}`);
             pointsElement.setAttribute('data-tier', String(tier));
-
-            const letter = block.querySelector('.letter');
-            if (letter) {
-                const letterColor = 'var(--game-name-color, #00eaff)';
-                letter.style.color = letterColor;
-                letter.style.textShadow = `0 0 10px ${letterColor}`;
-            }
         });
     }
 
     function syncGameCardStatsFromPillars() {
-        const pointElements = document.querySelectorAll('.about-grid .pillar-points');
+        const pointElements = document.querySelectorAll('.game-pillar-list .game-pillar-score');
         const statsValues = Array.from(pointElements).map(pointElement => parsePillarScore(pointElement.textContent)?.score);
         setGameCardStats(statsValues);
     }
@@ -636,7 +600,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setText('.breadcrumb span:last-child', game.name);
         setText('.glow-text', game.name);
-        setText('.game-name.game-name-banner', game.name);
+        const titleElement = document.querySelector('.game-name.game-name-banner');
+        if (titleElement && game.name) {
+            titleElement.dataset.title = game.name;
+            renderOrnateGameCardTitle(titleElement, game.name);
+        }
         setText('.publisher-line .meta-value', game.publisher);
         setText('.genre-line .meta-value', game.genre);
         setText('.year-line .meta-value', game.release_year);
@@ -649,11 +617,11 @@ document.addEventListener('DOMContentLoaded', () => {
         setText('.accessibility-finding', content.accessibility_findings);
         setText('.standards-finding', content.standards_findings);
 
-        setPillarPoint('.about-grid .acronym-block:nth-of-type(1) .pillar-points', pillars?.values?.score, pillars?.values?.max);
-        setPillarPoint('.about-grid .acronym-block:nth-of-type(2) .pillar-points', pillars?.ethics?.score, pillars?.ethics?.max);
-        setPillarPoint('.about-grid .acronym-block:nth-of-type(3) .pillar-points', pillars?.gameplay?.score, pillars?.gameplay?.max);
-        setPillarPoint('.about-grid .acronym-block:nth-of-type(4) .pillar-points', pillars?.accessibility?.score, pillars?.accessibility?.max);
-        setPillarPoint('.about-grid .acronym-block:nth-of-type(5) .pillar-points', pillars?.standards?.score, pillars?.standards?.max);
+        setPillarPoint('.game-pillar-list .game-pillar:nth-of-type(1) .game-pillar-score', pillars?.values?.score, pillars?.values?.max);
+        setPillarPoint('.game-pillar-list .game-pillar:nth-of-type(2) .game-pillar-score', pillars?.ethics?.score, pillars?.ethics?.max);
+        setPillarPoint('.game-pillar-list .game-pillar:nth-of-type(3) .game-pillar-score', pillars?.gameplay?.score, pillars?.gameplay?.max);
+        setPillarPoint('.game-pillar-list .game-pillar:nth-of-type(4) .game-pillar-score', pillars?.accessibility?.score, pillars?.accessibility?.max);
+        setPillarPoint('.game-pillar-list .game-pillar:nth-of-type(5) .game-pillar-score', pillars?.standards?.score, pillars?.standards?.max);
         setGameCardStats([
             pillars?.values?.score,
             pillars?.ethics?.score,
@@ -664,22 +632,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderBenchmarkMatchesForData(benchmarkEntry);
 
-        const scoreElement = document.querySelector('.game-score');
-        const scoreFillElement = document.querySelector('.score-meter-fill');
-
-        if (scoreElement && Number.isFinite(total.score)) {
-            scoreElement.textContent = String(Math.round(total.score));
-        }
-
-        const cardElement = document.querySelector('.game-card-collapsed');
-        if (cardElement && Number.isFinite(total.score)) {
-            cardElement.classList.remove('card-frame-gold', 'card-frame-orange', 'card-frame-purple', 'card-frame-blue', 'card-frame-brown');
-            cardElement.classList.add(getCardFrameClass(total.score));
-        }
-
-        if (scoreFillElement && Number.isFinite(total.percent)) {
-            const scoreValue = Math.max(0, Math.min(100, total.percent));
-            scoreFillElement.style.width = `${scoreValue}%`;
+        if (Number.isFinite(total.score)) {
+            updateOrnateGameCardScore(document.querySelector('.ornate-game-card'), total.score);
         }
     }
 
@@ -691,7 +645,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setText('.breadcrumb span:last-child', pageTitle);
         setText('.glow-text', pageTitle);
-        setText('.game-name.game-name-banner', params.get('title'));
+        const titleElement = document.querySelector('.game-name.game-name-banner');
+        const gameTitle = params.get('title') || pageTitle;
+        if (titleElement && gameTitle) {
+            titleElement.dataset.title = gameTitle;
+            renderOrnateGameCardTitle(titleElement, gameTitle);
+        }
         setText('.publisher-line .meta-value', params.get('publisher'));
         setText('.genre-line .meta-value', params.get('genre'));
         setText('.year-line .meta-value', params.get('year'));
@@ -714,61 +673,19 @@ document.addEventListener('DOMContentLoaded', () => {
             ]);
         }
 
-        const scoreElement = document.querySelector('.game-score');
-        const scoreFillElement = document.querySelector('.score-meter-fill');
         const rawScore = params.get('score');
 
-        if (scoreElement && rawScore) {
+        if (rawScore) {
             const parsedScore = Number.parseFloat(rawScore);
             if (Number.isFinite(parsedScore)) {
                 const scoreValue = Math.max(0, Math.min(100, parsedScore));
-                scoreElement.textContent = String(Math.round(scoreValue));
-                if (scoreFillElement) {
-                    scoreFillElement.style.width = `${scoreValue}%`;
-                }
+                updateOrnateGameCardScore(document.querySelector('.ornate-game-card'), scoreValue);
             }
         }
     }
 
-    function applyGlobalThemeTier() {
-        const scoreElement = document.querySelector('.game-score');
-        const scoreFillElement = document.querySelector('.score-meter-fill');
-
-        const defaultTierFromClass = (() => {
-            if (!scoreElement) return 4;
-            const tierClass = Array.from(scoreElement.classList).find(cls => /^tier-[1-5]$/.test(cls));
-            if (!tierClass) return 4;
-            return Number.parseInt(tierClass.replace('tier-', ''), 10);
-        })();
-
-        const tier = parseTier(params.get('tier')) || defaultTierFromClass;
-        const tierColor = getTierColor(tier);
-
-        if (scoreElement) {
-            scoreElement.classList.remove('tier-1', 'tier-2', 'tier-3', 'tier-4', 'tier-5');
-            scoreElement.classList.add(`tier-${tier}`);
-            scoreElement.style.color = tierColor;
-        }
-
-        if (scoreFillElement) {
-            scoreFillElement.style.backgroundColor = tierColor;
-        }
-
-        const descriptionBlock = document.querySelector('.game-description-block');
-        if (descriptionBlock) {
-            descriptionBlock.style.backgroundColor = tierColor;
-        }
-
-        document.querySelectorAll('.about-grid .letter').forEach(letter => {
-            if (letter.style.color) return;
-            const letterColor = 'var(--game-name-color, #00eaff)';
-            letter.style.color = letterColor;
-            letter.style.textShadow = `0 0 10px ${letterColor}`;
-        });
-    }
-
     function applyGenreBackgroundTheme() {
-        const descriptionBlock = document.querySelector('.game-description-block');
+        const descriptionBlock = document.querySelector('.game-detail-block');
         if (!descriptionBlock) return;
 
         const genreText = (
@@ -792,9 +709,6 @@ document.addEventListener('DOMContentLoaded', () => {
             descriptionBlock.style.backgroundPosition = '';
             descriptionBlock.style.backgroundRepeat = '';
             descriptionBlock.style.backgroundAttachment = '';
-            descriptionBlock.style.border = '';
-            descriptionBlock.style.boxShadow = '';
-            descriptionBlock.style.color = '';
             return;
         }
 
@@ -804,23 +718,6 @@ document.addEventListener('DOMContentLoaded', () => {
         descriptionBlock.style.backgroundPosition = 'top center';
         descriptionBlock.style.backgroundRepeat = 'no-repeat';
         descriptionBlock.style.backgroundAttachment = 'scroll';
-        descriptionBlock.style.border = 'none';
-        descriptionBlock.style.boxShadow = 'none';
-        descriptionBlock.style.color = 'transparent';
-    }
-
-    function applySkorePremiumStyling() {
-        const scoreElement = document.querySelector('.game-score');
-        const cardElement = document.querySelector('.game-card-collapsed');
-        
-        if (!scoreElement || !cardElement) return;
-        
-        const scoreText = scoreElement.textContent.trim();
-        const scoreValue = Number.parseFloat(scoreText);
-        
-        if (Number.isFinite(scoreValue) && scoreValue >= 95) {
-            cardElement.classList.add('score-premium');
-        }
     }
 
     async function initializeData() {
@@ -842,9 +739,7 @@ document.addEventListener('DOMContentLoaded', () => {
         applyUrlOverrides();
         applyPillarTiers();
         syncGameCardStatsFromPillars();
-        applyGlobalThemeTier();
         applyGenreBackgroundTheme();
-        applySkorePremiumStyling();
     }
 
     initializeData();

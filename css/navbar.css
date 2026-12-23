@@ -10,7 +10,7 @@
     display: flex;
     flex-direction: column; 
     justify-content: flex-start;
-    border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+    border-bottom: 1px solid color-mix(in srgb, var(--heading-color, #f5dfad) 20%, transparent);
     overflow: visible; 
     transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -73,18 +73,18 @@ body.menu-open .nav-drawer {
 }
 
 .nav-links a {
-    color: #00f2ff;
+    color: var(--heading-color, #f5dfad);
     font-size: 1.3rem;
+    font-family: Georgia, "Times New Roman", serif;
     text-decoration: none;
     text-transform: uppercase;
-    font-weight: bold;
-    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+    font-weight: 900;
     transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
-    color: #fff;
-    text-shadow: 0 0 15px #00f2ff;
+    color: #fff3d4;
+    text-shadow: none;
 }
 
 /* --- Burger Icon & Animation --- */
@@ -101,7 +101,7 @@ body.menu-open .nav-drawer {
 .burger-menu span { 
     width: 30px; 
     height: 2px; 
-    background: #00f2ff; 
+    background: var(--heading-color, #f5dfad);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

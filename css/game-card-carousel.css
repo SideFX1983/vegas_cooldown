@@ -1,0 +1,71 @@
+/* Shared horizontal layout for game-card carousels. */
+:root {
+    --carousel-gap: 15px;
+    --carousel-section-gap: 24px;
+}
+
+.carousels-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--carousel-section-gap);
+}
+
+.carousel-title {
+    margin: 0 0 10px;
+    padding-left: 5%;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.game-card-carousel {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: var(--carousel-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    padding-left: 5%;
+    padding-right: 5%;
+    position: relative;
+    scrollbar-width: none;
+}
+
+.game-card-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.game-card-carousel .ornate-game-card {
+    flex: 0 0 var(--card-width);
+    scroll-snap-align: start;
+}
+
+.carousel-load-error {
+    border: var(--card-border);
+    border-radius: 12px;
+    background: rgba(35, 5, 12, 0.72);
+    box-shadow: 0 0 18px rgba(255, 49, 49, 0.25);
+    color: var(--text-main);
+    padding: 24px;
+}
+
+.carousel-load-error h2 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.carousel-load-error p {
+    margin: 0 0 14px;
+}
+
+.carousel-load-error code {
+    display: block;
+    overflow-x: auto;
+    color: var(--neon-red);
+    white-space: pre-wrap;
+}

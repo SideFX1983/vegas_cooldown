@@ -7,6 +7,7 @@
     --neon-blue: #00f2ff;
     --neon-red: #ff3131;
     --text-main: #e0faff;
+    --heading-color: #f5dfad;
     --nav-height: 50px;
 
     /* Central score palette: highest to lowest */
@@ -38,6 +39,11 @@ html, body {
     font-weight: 400;
     font-style: normal;
     overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--heading-color);
+    text-shadow: none;
 }
 
 body {
@@ -112,7 +118,7 @@ main {
     font-size: 2.2rem;
     padding-top: 25px;
     margin-bottom: 1.5rem;
-    text-shadow: 0 0 10px var(--neon-blue);
+    text-shadow: none;
 }
 
 /* --- Pillar Adjustments --- */
@@ -135,7 +141,7 @@ main {
 }
 
 /* --- Colors & Labels --- */
-.letter { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+.letter { color: inherit; text-shadow: none; }
 .bonus { color: var(--score-gold); font-weight: bold; }
 .penalty { color: var(--score-brown); font-weight: bold; text-shadow: 0 0 8px color-mix(in srgb, var(--score-brown) 40%, transparent); }
 
@@ -212,7 +218,7 @@ main {
 .home-eyebrow { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(54, 231, 255, 0.24); border-radius: 999px; padding: 8px 13px; color: #b9f7ff; background: rgba(54, 231, 255, 0.055); }
 .home-eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #36e7ff; box-shadow: 0 0 14px #36e7ff; }
 .home-hero h1 { max-width: 760px; margin: 22px 0 24px; font-size: clamp(52px, 6.2vw, 88px); line-height: 0.94; letter-spacing: -0.055em; }
-.home-hero h1 strong { background: linear-gradient(100deg, #fff 25%, #a9f8ff 70%, #49caff); background-clip: text; color: transparent; }
+.home-hero h1 strong { background: none; color: inherit; }
 .home-hero-copy > p { max-width: 650px; margin: 0 0 34px; color: #9eb0c0; font-size: 19px; line-height: 1.65; }
 .home-buttons { display: flex; align-items: center; gap: 13px; }
 .home-button { padding: 14px 20px; border-radius: 10px; font-size: 14px; font-weight: 750; text-decoration: none; }

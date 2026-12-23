@@ -7,15 +7,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=json-all-files-20260918-premium">
     <link rel="stylesheet" href="css/navbar.css?v=json-all-files-20260918-premium">
-    <link rel="stylesheet" href="css/about-pillar-cards.css?v=json-all-files-20260918-premium">
-    <link rel="stylesheet" href="css/game-cards.css?v=json-all-files-20260918-premium">
-    <link rel="stylesheet" href="css/game-layout.css?v=json-all-files-20260918-premium">
+    <link rel="stylesheet" href="css/ornate-game-cards.css?v=shared-ornate-cards-2">
+    <link rel="stylesheet" href="css/game-detail.css?v=game-detail-breakdown-2">
 </head>
 <body>
 
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html"><img src="img/vegas_logo_small.png" class="nav-logo" alt="Vegas Logo"></a>
+            <a href="index.html"><img src="img/logo.webp" class="nav-logo" alt="V.E.G.A.S. logo"></a>
             
             <div class="nav-drawer" id="nav-drawer">
                 <ul class="nav-links" id="nav-menu">
@@ -32,24 +31,23 @@
     </nav>
 
     <main class="hero-section">
-        <div class="content-block">
+        <div class="content-block game-page-heading">
             <div class="breadcrumb">
                 <a href="index.html">Home</a> <span>/</span> 
                 <a href="games.html">Games</a> <span>/</span>
                 <span>Hollow Knight Silksong</span>
             </div>
-
             <h1 class="glow-text">Hollow Knight Silksong</h1>
-
+            <p class="game-summary game-description">Excellent consumer value and gameplay consistency, with ethics timing and accessibility depth limiting the final score.</p>
         </div>
-        <div class="description-block game-description-block" id="game-description-block">
-            <div class="game-description-layout">
+        <section class="description-block game-detail-block" aria-label="Game score and V.E.G.A.S. breakdown">
+            <div class="game-detail-layout">
                 <div class="game-card-column">
-                    <div class="game-card-collapsed collapsed">
+                    <article class="ornate-game-card card-frame-emerald" aria-label="Hollow Knight Silksong score card">
                         <div class="thumbnail-slot">
                             <img src="img/hollow-knight-silksong.jpeg" alt="Hollow Knight Silksong key art" class="game-thumbnail">
                         </div>
-                        <h3 class="game-name game-name-banner">Hollow Knight Silksong</h3>
+                        <h3 class="game-name game-name-banner" data-title="Hollow Knight Silksong">Hollow Knight Silksong</h3>
                         <div class="game-info-wrapper">
                             <div class="card-top-row">
                                 <div class="game-meta-panel">
@@ -59,91 +57,87 @@
                                 </div>
                                 <div class="game-score-panel">
                                     <div class="card-score-row">
-                                        <p class="game-score tier-1">59</p>
-                                    </div>
-                                    <div class="score-meter" aria-hidden="true">
-                                        <span class="score-meter-fill" style="width: 59%;"></span>
+                                        <p class="game-score">59/100</p>
+                                        <span class="game-tier"><span class="game-tier-label">Tier 2</span><span class="game-tier-stars" aria-label="2 stars">★★</span></span>
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="game-description-panel">
-                                <p class="card-description game-description">Excellent consumer value and gameplay consistency, with ethics timing and accessibility depth limiting the final score.</p>
-                            </div>
-
                             <div class="game-stats-panel" aria-label="VEGAS stats">
                                 <div class="game-stats-grid">
-                                    <div class="game-stat">
-                                        <span class="game-stat-value">0</span>
-                                    </div>
-                                    <div class="game-stat">
-                                        <span class="game-stat-value">0</span>
-                                    </div>
-                                    <div class="game-stat">
-                                        <span class="game-stat-value">0</span>
-                                    </div>
-                                    <div class="game-stat">
-                                        <span class="game-stat-value">0</span>
-                                    </div>
-                                    <div class="game-stat">
-                                        <span class="game-stat-value">0</span>
-                                    </div>
+                                    <div class="game-stat"><span class="game-stat-label">Values</span><span class="game-stat-value">25/25</span></div>
+                                    <div class="game-stat"><span class="game-stat-label">Ethics</span><span class="game-stat-value">10/25</span></div>
+                                    <div class="game-stat"><span class="game-stat-label">Gameplay</span><span class="game-stat-value">10/10</span></div>
+                                    <div class="game-stat"><span class="game-stat-label">Accessibility</span><span class="game-stat-value">-1/10</span></div>
+                                    <div class="game-stat"><span class="game-stat-label">Standards</span><span class="game-stat-value">15/30</span></div>
                                 </div>
                             </div>
-
-                            <div class="pillar-content">
-                                <h2><strong>Score Breakdown</strong></h2>
-                                <ul class="card-scores"></ul>
-                                <h2><strong>Reviewer Notes</strong></h2>
-                                <p class="card-notes"></p>
-                            </div>
                         </div>
+                        <div class="game-card-frame" aria-hidden="true"></div>
+                    </article>
+                </div>
+                <section class="game-breakdown" aria-labelledby="game-breakdown-title">
+                    <header class="game-breakdown-header">
+                        <div>
+                            <h2 id="game-breakdown-title">The V.E.G.A.S. Breakdown</h2>
+                            <p>Select any pillar to expand its evaluation details.</p>
+                        </div>
+                        <button class="game-breakdown-expand" id="expand-all-pillars" type="button" aria-expanded="false" aria-controls="game-pillar-list">Expand all</button>
+                    </header>
+                    <div class="game-pillar-list" id="game-pillar-list">
+                        <article class="game-pillar">
+                            <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-values-details">
+                                <span class="game-pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5c0-1.1-1.6-2-3.5-2s-3.5.9-3.5 2 1.6 2 3.5 2 3.5.9 3.5 2-1.6 2-3.5 2-3.5-.9-3.5-2M12 5v14"></path></svg>
+                                </span>
+                                <span class="game-pillar-heading"><span class="game-pillar-name">Values</span><span class="game-pillar-summary">Fair pricing, transparent monetization, and player-first value.</span></span>
+                                <span class="game-pillar-score">25/25</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                            </button>
+                            <div class="game-pillar-content" id="pillar-values-details" hidden><p class="game-pillar-finding values-finding">Player-first value profile: fair entry cost, no microtransactions, no loot boxes, and no battle-pass pressure, with ad impact scoring neutral.</p></div>
+                        </article>
+                        <article class="game-pillar">
+                            <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-ethics-details">
+                                <span class="game-pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+                                </span>
+                                <span class="game-pillar-heading"><span class="game-pillar-name">Ethics</span><span class="game-pillar-summary">Honest communication, fair treatment, and responsible support.</span></span>
+                                <span class="game-pillar-score">10/25</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                            </button>
+                            <div class="game-pillar-content" id="pillar-ethics-details" hidden><p class="game-pillar-finding ethics-finding">Support stayed strong and communication was present, but the long announce-to-launch cycle lands as the biggest ethics drag.</p></div>
+                        </article>
+                        <article class="game-pillar">
+                            <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-gameplay-details">
+                                <span class="game-pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.8 5.2l-1 3.2a2 2 0 0 1-3.2 1l-2.2-1.8h-5.8l-2.2 1.8a2 2 0 0 1-3.2-1l-1-3.2A4 4 0 0 1 6.5 8Z"></path><path d="M8 10v4M6 12h4M16.5 11h.01M18.5 13h.01"></path></svg>
+                                </span>
+                                <span class="game-pillar-heading"><span class="game-pillar-name">Gameplay</span><span class="game-pillar-summary">Engaging play, meaningful choice, and a complete experience.</span></span>
+                                <span class="game-pillar-score">10/10</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                            </button>
+                            <div class="game-pillar-content" id="pillar-gameplay-details" hidden><p class="game-pillar-finding gameplay-finding">Core progression feels sturdy and complete, with outcome variety support giving gameplay a clean full-score finish.</p></div>
+                        </article>
+                        <article class="game-pillar">
+                            <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-accessibility-details">
+                                <span class="game-pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"></circle><path d="M5 8.5h14M12 7v7m0-3-4 3m4-3 4 3m-4 0-3 6m3-6 3 6"></path></svg>
+                                </span>
+                                <span class="game-pillar-heading"><span class="game-pillar-name">Accessibility</span><span class="game-pillar-summary">Inclusive controls, assist features, and language support.</span></span>
+                                <span class="game-pillar-score">-1/10</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                            </button>
+                            <div class="game-pillar-content" id="pillar-accessibility-details" hidden><p class="game-pillar-finding accessibility-finding">Input support clears the baseline, but accessibility feature depth and localization breadth keep this pillar in the red.</p></div>
+                        </article>
+                        <article class="game-pillar">
+                            <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-standards-details">
+                                <span class="game-pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="m12 3 2.2 2.2 3.1-.2.9 3 2.6 1.7-1.1 2.9 1.1 2.9-2.6 1.7-.9 3-3.1-.2L12 22l-2.2-2.2-3.1.2-.9-3-2.6-1.7 1.1-2.9-1.1-2.9 2.6-1.7.9-3 3.1.2L12 3Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+                                </span>
+                                <span class="game-pillar-heading"><span class="game-pillar-name">Standards</span><span class="game-pillar-summary">Technical quality, preservation, and community support.</span></span>
+                                <span class="game-pillar-score">15/30</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                            </button>
+                            <div class="game-pillar-content" id="pillar-standards-details" hidden><p class="game-pillar-finding standards-finding">Reliable fundamentals show up in early reviews, offline usability, and install footprint, while crossplay and modding remain absent at launch scope.</p></div>
+                        </article>
                     </div>
                 </div>
-                <div class="game-grid-column" id="game-grid-slot"></div>
             </div>
-        </div>
-        <div class="content-block game-about-grid-host" id="game-about-grid-host">
-            <div class="about-grid" id="game-about-grid">
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">V</span>alues</h2>
-                    <div class="pillar-points">25/25</div>
-                    <div class="pillar-content">
-                        <p class="pillar-finding values-finding">Player-first value profile: fair entry cost, no microtransactions, no loot boxes, and no battle-pass pressure, with ad impact scoring neutral.</p>
-                    </div>
-                </div>
-
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">E</span>thics</h2>
-                    <div class="pillar-points">10/25</div>
-                    <div class="pillar-content">
-                        <p class="pillar-finding ethics-finding">Support stayed strong and communication was present, but the long announce-to-launch cycle lands as the biggest ethics drag.</p>
-                    </div>
-                </div>
-
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">G</span>ameplay</h2>
-                    <div class="pillar-points">10/10</div>
-                    <div class="pillar-content">
-                        <p class="pillar-finding gameplay-finding">Core progression feels sturdy and complete, with outcome variety support giving gameplay a clean full-score finish.</p>
-                </div>
-                </div>
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">A</span>ccessibility</h2>
-                    <div class="pillar-points">-1/10</div>
-                    <div class="pillar-content">
-                        <p class="pillar-finding accessibility-finding">Input support clears the baseline, but accessibility feature depth and localization breadth keep this pillar in the red.</p>
-                    </div>
-                </div>
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">S</span>tandards</h2>
-                    <div class="pillar-points">15/30</div>
-                    <div class="pillar-content">
-                        <p class="pillar-finding standards-finding">Reliable fundamentals show up in early reviews, offline usability, and install footprint, while crossplay and modding remain absent at launch scope.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -152,9 +146,9 @@
 
     <script src="js/spotlight.js"></script>
     <script src="js/burger-menu.js"></script>
-    <script src="js/see-more.js"></script>
-    <script src="js/reviews-color-mapping.js"></script>
-    <script src="js/game-layout.js"></script>
-    <script src="js/game-data.js?v=json-all-files-20260918-premium"></script>
+    <script src="js/game-score-tiers.js?v=shared-ornate-cards-2"></script>
+    <script src="js/ornate-game-cards.js?v=shared-ornate-cards-2"></script>
+    <script src="js/game-breakdown.js?v=game-detail-breakdown-2"></script>
+    <script src="js/game-data.js?v=game-detail-breakdown-2"></script>
 </body>
 </html>

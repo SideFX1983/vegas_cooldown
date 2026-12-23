@@ -1,0 +1,404 @@
+:root {
+    --ornate-card-max-width: 340px;
+    --ornate-card-ratio: 246 / 352;
+    --card-width: min(var(--ornate-card-max-width), calc(100vw - 28px));
+    --card-border: 5px solid #005c9ca6;
+    --ornate-art-top: calc(19.2% - 15px);
+    --ornate-art-left: 9%;
+    --ornate-art-width: 82%;
+    --ornate-art-height: 36%;
+    --ornate-title-top: calc(7.7% - 10px);
+    --ornate-title-left: 14%;
+    --ornate-title-width: 72%;
+    --ornate-title-height: 8.5%;
+    --ornate-score-top: calc(55% - 8px);
+    --ornate-score-left: 17%;
+    --ornate-score-width: 66%;
+    --ornate-score-height: 7.5%;
+    --ornate-details-top: 68.5%;
+    --ornate-details-left: 10.5%;
+    --ornate-details-width: 79%;
+    --ornate-details-height: 24.5%;
+    --ornate-stats-top: 78.05%;
+    --ornate-stats-height: 14.2%;
+}
+
+@media (max-width: 560px) {
+    :root {
+        --card-width: min(var(--ornate-card-max-width), calc(100vw - 43px));
+    }
+}
+
+/* Shared frame, layout, and synchronized gloss for every ornate game card. */
+.ornate-game-card {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: var(--card-width);
+    min-width: var(--card-width);
+    max-width: var(--card-width);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: var(--ornate-card-ratio);
+    padding: 0;
+    gap: 0;
+    cursor: default;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .45));
+    text-decoration: none;
+    transition: transform .25s ease;
+}
+
+.ornate-game-card.card-frame-gold {
+    --ornate-card-frame: url("../img/card_gold.png");
+}
+
+.ornate-game-card.card-frame-platinum {
+    --ornate-card-frame: url("../img/card_platinum.png");
+}
+
+.ornate-game-card.card-frame-violet {
+    --ornate-card-frame: url("../img/card_violet.png");
+}
+
+.ornate-game-card.card-frame-emerald {
+    --ornate-card-frame: url("../img/card_emerald.png");
+}
+
+.ornate-game-card.card-frame-crimson {
+    --ornate-card-frame: url("../img/card_crimson.png");
+}
+
+.ornate-game-card::before {
+    position: absolute;
+    z-index: 7;
+    inset: 0;
+    display: block;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        transparent 42%,
+        rgba(255, 255, 255, .08) 46%,
+        rgba(255, 255, 255, .58) 50%,
+        rgba(255, 255, 255, .08) 54%,
+        transparent 58%,
+        transparent 100%
+    );
+    opacity: 0;
+    transform: translateX(-120%);
+    animation: ornate-card-shimmer 15s linear infinite;
+}
+
+@keyframes ornate-card-shimmer {
+    0% { opacity: 0; transform: translateX(-120%); }
+    .1% { opacity: 1; }
+    4.67% { opacity: 1; transform: translateX(120%); }
+    4.68%, 100% { opacity: 0; transform: translateX(120%); }
+}
+
+.ornate-game-card .thumbnail-slot {
+    position: absolute;
+    z-index: 1;
+    top: var(--ornate-art-top);
+    left: var(--ornate-art-left);
+    width: var(--ornate-art-width);
+    height: var(--ornate-art-height);
+    flex: none;
+    overflow: hidden;
+    border: 0;
+    clip-path: none;
+    background: transparent;
+}
+
+.ornate-game-card .game-thumbnail {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 5%;
+    clip-path: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+.ornate-game-card .game-name.game-name-banner {
+    position: absolute;
+    z-index: 6;
+    top: var(--ornate-title-top);
+    left: var(--ornate-title-left);
+    display: flex;
+    width: var(--ornate-title-width);
+    height: var(--ornate-title-height);
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 5px;
+    overflow: hidden;
+    color: #321d08;
+    text-align: center;
+}
+
+.ornate-game-card .game-title-curve {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: #321d08;
+    font: 900 19px Georgia, "Times New Roman", serif;
+    letter-spacing: 1px;
+}
+
+.ornate-game-card .game-title-curve.long-title {
+    font-size: 16px;
+    letter-spacing: .35px;
+}
+
+.ornate-game-card .game-info-wrapper {
+    position: absolute;
+    z-index: 6;
+    inset: 0;
+    display: block;
+    min-height: 0;
+    padding: 0 !important;
+}
+
+.ornate-game-card .card-top-row {
+    display: contents;
+}
+
+.ornate-game-card .game-score-panel {
+    position: absolute;
+    top: var(--ornate-score-top);
+    left: var(--ornate-score-left);
+    display: block;
+    width: var(--ornate-score-width);
+    height: var(--ornate-score-height);
+    min-height: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.ornate-game-card .card-score-row {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-content: initial;
+    margin: 0;
+}
+
+.ornate-game-card .game-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    margin: 0;
+    color: var(--heading-color, #f5dfad);
+    font: 900 clamp(12px, 1.45vw, 20px)/1 Georgia, "Times New Roman", serif;
+    text-shadow: 0 1px 2px #1a1008;
+}
+
+.ornate-game-card .game-score::before {
+    content: "Score";
+    margin-bottom: 2px;
+    color: #f1d89b;
+    font: 700 clamp(5px, .55vw, 8px)/1.1 Arial, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.ornate-game-card .game-tier {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    color: #f1d89b;
+    font: 700 clamp(6px, .62vw, 8px)/1.1 Arial, sans-serif;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px #1a1008;
+}
+
+.ornate-game-card .game-tier-stars {
+    color: #efd080;
+    font: 700 clamp(7px, .82vw, 11px)/1.1 Georgia, "Times New Roman", serif;
+    letter-spacing: .03em;
+}
+
+.ornate-game-card .game-meta-panel {
+    position: absolute;
+    top: calc(var(--ornate-details-top) + 0.5%);
+    left: var(--ornate-details-left);
+    display: grid;
+    width: var(--ornate-details-width);
+    height: 8.3%;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    align-content: center;
+    gap: 0;
+    min-height: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.ornate-game-card .publisher-info {
+    margin: 0;
+    overflow: hidden;
+    color: #3a2a19;
+    font: 700 clamp(8px, .75vw, 10px)/1.05 Georgia, "Times New Roman", serif;
+    letter-spacing: 0;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ornate-game-card .publisher-info .meta-label {
+    color: #58442b;
+    font-weight: 800;
+}
+
+.ornate-game-card .publisher-info .meta-value {
+    color: #322515;
+    font-weight: 700;
+}
+
+.ornate-game-card .game-stats-panel {
+    position: absolute;
+    top: var(--ornate-stats-top);
+    left: 9%;
+    display: flex;
+    width: 82%;
+    height: var(--ornate-stats-height);
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    overflow: visible;
+}
+
+.ornate-game-card .game-stats-grid {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    justify-content: initial;
+    gap: 5px;
+    color: #352615;
+}
+
+.ornate-game-card .game-stat {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 3px 5px;
+    overflow: hidden;
+    border: 1px solid rgba(111, 77, 30, .65);
+    border-radius: 3px;
+    background: rgba(255, 247, 224, .66);
+}
+
+.ornate-game-card .game-stat:nth-child(-n+3) {
+    grid-row: 1;
+}
+
+.ornate-game-card .game-stat:nth-child(1) { grid-column: 1 / span 2; }
+.ornate-game-card .game-stat:nth-child(2) { grid-column: 3 / span 2; }
+.ornate-game-card .game-stat:nth-child(3) { grid-column: 5 / span 2; }
+.ornate-game-card .game-stat:nth-child(4) { grid-column: 2 / span 2; grid-row: 2; }
+.ornate-game-card .game-stat:nth-child(5) { grid-column: 4 / span 2; grid-row: 2; }
+
+.ornate-game-card .game-stat-label {
+    display: block;
+    overflow: hidden;
+    color: #58442b;
+    font: 700 clamp(5px, .48vw, 7px)/1.1 Arial, sans-serif;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ornate-game-card .game-stats-panel .game-stat-value {
+    display: block;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #302316;
+    font: 900 clamp(9px, 1.1vw, 15px)/1 Georgia, "Times New Roman", serif;
+    text-shadow: none;
+}
+
+.ornate-game-card .game-card-frame {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-image: var(--ornate-card-frame);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+}
+
+.ornate-game-card[role="link"],
+.ornate-game-card[href] {
+    cursor: pointer;
+}
+
+.ornate-game-card[role="link"]:hover,
+.ornate-game-card[role="link"]:focus-visible,
+.ornate-game-card[href]:hover,
+.ornate-game-card[href]:focus-visible {
+    transform: translateY(-2px);
+    border: 0;
+    box-shadow: none;
+}
+
+.ornate-game-card[role="link"]:focus-visible,
+.ornate-game-card[href]:focus-visible {
+    outline: 3px solid #6be7ff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ornate-game-card::before {
+        animation: none;
+    }
+}

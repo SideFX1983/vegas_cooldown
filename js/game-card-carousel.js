@@ -1,4 +1,4 @@
-/* Reviews page: carousel generation and scrolling logic */
+/* Shared game-card carousel data loading and population. */
 
 const CAROUSEL_CONFIG = {
     /* Number of cards per carousel */
@@ -27,7 +27,6 @@ const JSON_SOURCE_GENRE_LABELS = {
 };
 const JSON_CACHE_BUST_VERSION = 'json-all-files-20260918-premium';
 const FALLBACK_GAME_IMAGE = 'img/vegas_logo.png';
-
 function withJsonCacheBust(path) {
     const separator = String(path).includes('?') ? '&' : '?';
     return `${path}${separator}v=${JSON_CACHE_BUST_VERSION}-${Date.now()}`;
@@ -85,7 +84,7 @@ function updateFirstCarouselWithGlobalData(sortMode = 'best') {
     const firstSection = document.querySelector('[data-carousel-default="all-time"]');
     if (!firstSection) return;
 
-    const firstCarousel = firstSection.querySelector('.about-grid');
+    const firstCarousel = firstSection.querySelector('.game-card-carousel');
     if (!firstCarousel) return;
 
     let cardsToDisplay = globalGameData.cards;
@@ -110,22 +109,25 @@ function updateCarouselTitles(sortMode = 'best') {
         const titleElement = section.querySelector('.carousel-title');
         if (!titleElement) return;
 
+        if (section.dataset.carouselType === 'recent' || section.dataset.carouselType === 'coming-soon') {
+            return;
+        }
+
         const genre = section.dataset.carouselGenre || 'Game';
         const isDefaultAllTime = section.dataset.carouselDefault === 'all-time';
-        let newTitle;
-
-        if (isDefaultAllTime) {
-            const prefix = sortMode === 'worst' ? 'Worst 10' : 'TOP 10';
-            newTitle = `${prefix} All-Time Games`;
-        } else {
-            newTitle = getCarouselTitle(genre, null, null, sortMode);
-        }
+        const isDefaultAllTimeWorst = section.dataset.carouselDefault === 'all-time-worst';
+        const prefix = sortMode === 'worst' ? 'Worst 10' : 'TOP 10';
+        const newTitle = isDefaultAllTime
+            ? `${prefix} All-Time Games`
+            : isDefaultAllTimeWorst
+                ? 'Worst 10 All-Time Games'
+                : getCarouselTitle(genre, null, null, sortMode);
 
         titleElement.textContent = newTitle;
 
         // Update carousel content for genre carousels when worst filter is applied
-        if (!isDefaultAllTime) {
-            const carousel = section.querySelector('.about-grid');
+        if (!isDefaultAllTime && !isDefaultAllTimeWorst) {
+            const carousel = section.querySelector('.game-card-carousel');
             if (carousel) {
                 // Find the matching source by genre
                 const sourceIndex = Number(section.dataset.carouselIndex) - 1;
@@ -430,7 +432,7 @@ function buildGamePageUrl(cardData, computedTotalScore, normalizedStats, matched
 function createGameCard(cardData) {
     const template = document.getElementById('game-card-template');
     const cardClone = template.content.cloneNode(true);
-    const cardElement = cardClone.querySelector('.game-card-collapsed');
+    const cardElement = cardClone.querySelector('.ornate-game-card');
 
     /* Set image */
     const imgElement = cardClone.querySelector('.game-thumbnail');
@@ -451,7 +453,8 @@ function createGameCard(cardData) {
 
     /* Set title */
     const titleElement = cardClone.querySelector('.game-name');
-    titleElement.textContent = `${cardData.titlePrefix}${cardData.titleText}`;
+    const gameTitle = `${cardData.titlePrefix}${cardData.titleText}`;
+    renderOrnateGameCardTitle(titleElement, gameTitle);
 
     /* Set publisher info */
     const publisherElement = cardClone.querySelector('.publisher-line');
@@ -471,37 +474,14 @@ function createGameCard(cardData) {
     const computedTotalScore = normalizedStats.reduce((sum, value) => sum + value, 0);
 
     if (cardElement) {
-        cardElement.classList.remove('card-frame-gold', 'card-frame-orange', 'card-frame-purple', 'card-frame-blue', 'card-frame-brown');
-        cardElement.classList.add(getCardFrameClass(computedTotalScore));
+        updateOrnateGameCardScore(cardElement, computedTotalScore);
         cardElement.dataset.filterTitle = getCardTitle(cardData);
         cardElement.dataset.filterPublisher = cardData.publisher || '';
         cardElement.dataset.filterGenre = cardData.genre || '';
         cardElement.dataset.filterYear = cardData.releaseYear || '';
         cardElement.dataset.filterScore = String(computedTotalScore);
     }
-
-    /* Set total score */
-    const scoreElement = cardClone.querySelector('.game-score');
-    scoreElement.textContent = String(computedTotalScore);
-    scoreElement.classList.remove(...TIER_CLASS_LIST);
-
     const matchedScoreTier = getTierFromTotalScore(computedTotalScore);
-    if (matchedScoreTier) {
-        scoreElement.classList.add(`tier-${matchedScoreTier}`);
-        scoreElement.style.color = getTierColor(matchedScoreTier);
-    }
-
-    /* Add premium gold frame class for scores 95 or above */
-    if (computedTotalScore >= 95 && cardElement) {
-        cardElement.classList.add('score-premium');
-    }
-
-    const scoreFillElement = cardClone.querySelector('.score-meter-fill');
-    const scorePercent = Math.max(0, Math.min(100, computedTotalScore));
-    scoreFillElement.style.width = `${scorePercent}%`;
-    if (matchedScoreTier) {
-        scoreFillElement.style.backgroundColor = getTierColor(matchedScoreTier);
-    }
 
     const gamePageUrl = buildGamePageUrl(cardData, computedTotalScore, normalizedStats, matchedScoreTier);
     if (cardElement) {
@@ -509,8 +489,7 @@ function createGameCard(cardData) {
         cardElement.setAttribute('tabindex', '0');
         cardElement.setAttribute('aria-label', `Open ${getCardTitle(cardData)} details`);
 
-        cardElement.addEventListener('click', event => {
-            if (event.target.closest('.li-toggle-btn')) return;
+        cardElement.addEventListener('click', () => {
             window.location.href = gamePageUrl;
         });
 
@@ -521,39 +500,14 @@ function createGameCard(cardData) {
         });
     }
 
-    /* Set description */
-    const descElement = cardClone.querySelector('.card-description');
-    descElement.textContent = cardData.description;
-
     /* Set VEGAS stat values */
     const statValueElements = cardClone.querySelectorAll('.game-stat-value');
     statValueElements.forEach((element, index) => {
         const statValue = normalizedStats[index];
         const statMaxValue = getStatMaxValue(index);
-        const matchedTier = getTierFromStatValue(index, statValue);
 
         element.textContent = `${statValue}/${statMaxValue}`;
-        element.classList.remove(...TIER_CLASS_LIST);
-
-        if (matchedTier) {
-            element.classList.add(`tier-${matchedTier}`);
-            element.style.color = getTierColor(matchedTier);
-        }
     });
-
-    /* Set score breakdown */
-    const scoresList = cardClone.querySelector('.card-scores');
-    cardData.scores.forEach(score => {
-        const li = document.createElement('li');
-        li.innerHTML = `<span class="bonus">${score.label}:</span> ${score.value} - ${score.text}`;
-        scoresList.appendChild(li);
-    });
-
-    /* Set reviewer notes */
-    const notesElement = cardClone.querySelector('.card-notes');
-    notesElement.textContent = cardData.notes;
-
-
 
     return cardClone;
 }
@@ -576,14 +530,6 @@ function getTopCardData(cardData, cardCount = CAROUSEL_CONFIG.CARDS_PER_CAROUSEL
         .slice(0, cardCount);
     }
 
-    function getCardFrameClass(totalScore) {
-        if (totalScore >= 95) return 'card-frame-gold';
-        if (totalScore >= 85) return 'card-frame-orange';
-        if (totalScore >= 75) return 'card-frame-purple';
-        if (totalScore >= 41) return 'card-frame-blue';
-        return 'card-frame-brown';
-    }
-
 function populateCarouselFromCardData(carousel, cardData) {
     carousel.innerHTML = '';
     cardData.forEach(data => {
@@ -592,6 +538,8 @@ function populateCarouselFromCardData(carousel, cardData) {
 }
 
 function initializeCarouselScroll(carousel) {
+    if (!carousel) return;
+
     function updateScrollerState() {
         const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
         const isScrollable = maxScrollLeft > 1;
@@ -603,13 +551,8 @@ function initializeCarouselScroll(carousel) {
         carousel.classList.toggle('isEnd', isScrollable && atEnd);
     }
 
-    /* Initial state check */
     updateScrollerState();
-
-    /* Update on scroll */
     carousel.addEventListener('scroll', updateScrollerState, { passive: true });
-
-    /* Update on window resize */
     window.addEventListener('resize', updateScrollerState);
 }
 
@@ -617,20 +560,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const carouselsStack = document.getElementById('carousels-stack');
     const sections = carouselsStack ? Array.from(carouselsStack.querySelectorAll('.carousel-section')) : [];
 
-    if (!carouselsStack || sections.length < 4) {
+    const isGamesPage = document.body.dataset.page === 'games';
+    const isRecentPage = document.body.dataset.page === 'recent';
+    const minimumSections = isGamesPage ? 4 : (isRecentPage ? 1 : 2);
+    if (!carouselsStack || sections.length < minimumSections) {
         console.error('Carousel container or template sections not found.');
         return;
     }
-
-    const recentSection = sections[0];
-    const comingSoonSection = sections[1];
-    const topSection = sections[2];
-    const worstSection = sections[3];
-
-    const recentCarousel = recentSection.querySelector('.about-grid');
-    const comingSoonCarousel = comingSoonSection.querySelector('.about-grid');
-    const topCarousel = topSection.querySelector('.about-grid');
-    const worstCarousel = worstSection.querySelector('.about-grid');
 
     let gameData = { sources: [], cards: [] };
 
@@ -644,77 +580,96 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    if (document.body.dataset.page === 'recent') {
+    const getCarousel = section => section?.querySelector('.game-card-carousel');
+    const setSectionTitle = (section, title) => {
+        const titleElement = section?.querySelector('.carousel-title');
+        if (titleElement) titleElement.textContent = title;
+    };
+
+    if (isGamesPage) {
+        const [recentSection, comingSoonSection, topSection, worstSection] = sections;
+        const recentCarousel = getCarousel(recentSection);
+        const comingSoonCarousel = getCarousel(comingSoonSection);
+        const topCarousel = getCarousel(topSection);
+        const worstCarousel = getCarousel(worstSection);
+        if (![recentCarousel, comingSoonCarousel, topCarousel, worstCarousel].every(Boolean)) {
+            console.error('A game carousel section is missing its carousel element.');
+            return;
+        }
+
+        recentSection.dataset.carouselType = 'recent';
         recentSection.dataset.carouselGenre = 'Recently Added';
         recentSection.dataset.carouselIndex = '0';
-        const recentTitleElement = recentSection.querySelector('.carousel-title');
-        if (recentTitleElement) recentTitleElement.textContent = 'Recently Added';
+        setSectionTitle(recentSection, 'Recently Added');
         populateCarouselFromCardData(recentCarousel, getRecent2023CardData(gameData.cards));
         initializeCarouselScroll(recentCarousel);
 
-        const comingSoonTitleElement = comingSoonSection.querySelector('.carousel-title');
-        if (comingSoonTitleElement) comingSoonTitleElement.textContent = 'Coming Soon';
-        if (comingSoonCarousel) {
-            comingSoonCarousel.innerHTML = '';
-        }
-    } else if (document.body.dataset.page === 'games') {
-        recentSection.dataset.carouselGenre = 'Recently Added';
-        recentSection.dataset.carouselIndex = '0';
-        const recentTitleElement = recentSection.querySelector('.carousel-title');
-        if (recentTitleElement) recentTitleElement.textContent = 'Recently Added';
-        populateCarouselFromCardData(recentCarousel, getRecent2023CardData(gameData.cards));
-        initializeCarouselScroll(recentCarousel);
-
-        const comingSoonTitleElement = comingSoonSection.querySelector('.carousel-title');
-        if (comingSoonTitleElement) comingSoonTitleElement.textContent = 'Coming Soon';
-        if (comingSoonCarousel) {
-            comingSoonCarousel.innerHTML = '';
-        }
-
-        const topCarouselCardData = getTopCardData(gameData.cards);
-        populateCarouselFromCardData(topCarousel, topCarouselCardData);
-        initializeCarouselScroll(topCarousel);
-
-        const worstCarouselCardData = getLowestCardData(gameData.cards);
-        populateCarouselFromCardData(worstCarousel, worstCarouselCardData);
-        initializeCarouselScroll(worstCarousel);
-
-        const topTitleElement = topSection.querySelector('.carousel-title');
-        if (topTitleElement) {
-            topTitleElement.textContent = 'TOP 10 All-Time Games';
-        }
+        comingSoonSection.dataset.carouselType = 'coming-soon';
+        comingSoonSection.dataset.carouselGenre = 'Coming Soon';
+        comingSoonSection.dataset.carouselIndex = '1';
+        setSectionTitle(comingSoonSection, 'Coming Soon');
+        comingSoonCarousel.innerHTML = '';
+        initializeCarouselScroll(comingSoonCarousel);
 
         topSection.dataset.carouselGenre = 'All-Time Greatest Games';
-        topSection.dataset.carouselIndex = '0';
+        topSection.dataset.carouselIndex = '2';
         topSection.dataset.carouselDefault = 'all-time';
-
-        worstSection.dataset.carouselGenre = 'All-Time Worst Games';
-        worstSection.dataset.carouselIndex = '1';
-        worstSection.dataset.carouselDefault = 'all-time-worst';
-    } else {
-        const firstCarouselCardData = getTopCardData(gameData.cards);
-        populateCarouselFromCardData(topCarousel, firstCarouselCardData);
+        setSectionTitle(topSection, 'TOP 10 All-Time Games');
+        populateCarouselFromCardData(topCarousel, getTopCardData(gameData.cards));
         initializeCarouselScroll(topCarousel);
 
+        worstSection.dataset.carouselGenre = 'All-Time Worst Games';
+        worstSection.dataset.carouselIndex = '3';
+        worstSection.dataset.carouselDefault = 'all-time-worst';
+        setSectionTitle(worstSection, 'Worst 10 All-Time Games');
         populateCarouselFromCardData(worstCarousel, getLowestCardData(gameData.cards));
         initializeCarouselScroll(worstCarousel);
+    } else if (isRecentPage) {
+        const recentSection = sections[0];
+        const recentCarousel = getCarousel(recentSection);
+        if (!recentCarousel) {
+            console.error('The recent games section is missing its carousel element.');
+            return;
+        }
 
-        const topTitleElement = topSection.querySelector('.carousel-title');
-        if (topTitleElement) {
-            topTitleElement.textContent = 'TOP 10 All-Time Games';
+        recentSection.dataset.carouselType = 'recent';
+        recentSection.dataset.carouselGenre = 'Recently Added';
+        recentSection.dataset.carouselIndex = '0';
+        setSectionTitle(recentSection, 'Recently Added');
+        populateCarouselFromCardData(recentCarousel, getRecent2023CardData(gameData.cards));
+        initializeCarouselScroll(recentCarousel);
+
+        const comingSoonSection = sections[1];
+        const comingSoonCarousel = getCarousel(comingSoonSection);
+        if (comingSoonCarousel) {
+            comingSoonSection.dataset.carouselType = 'coming-soon';
+            comingSoonSection.dataset.carouselGenre = 'Coming Soon';
+            comingSoonSection.dataset.carouselIndex = '1';
+            setSectionTitle(comingSoonSection, 'Coming Soon');
+            comingSoonCarousel.innerHTML = '';
+        }
+    } else {
+        const [topSection, worstSection] = sections;
+        const topCarousel = getCarousel(topSection);
+        const worstCarousel = getCarousel(worstSection);
+        if (!topCarousel || !worstCarousel) {
+            console.error('The all-time game sections are missing carousel elements.');
+            return;
         }
 
         topSection.dataset.carouselGenre = 'All-Time Greatest Games';
         topSection.dataset.carouselIndex = '0';
         topSection.dataset.carouselDefault = 'all-time';
+        setSectionTitle(topSection, 'TOP 10 All-Time Games');
+        populateCarouselFromCardData(topCarousel, getTopCardData(gameData.cards));
+        initializeCarouselScroll(topCarousel);
+
         worstSection.dataset.carouselGenre = 'All-Time Worst Games';
         worstSection.dataset.carouselIndex = '1';
         worstSection.dataset.carouselDefault = 'all-time-worst';
-    }
-
-    /* Initialize card expand/collapse behavior only when available. */
-    if (typeof initializeCardBehavior === 'function') {
-        initializeCardBehavior();
+        setSectionTitle(worstSection, 'Worst 10 All-Time Games');
+        populateCarouselFromCardData(worstCarousel, getLowestCardData(gameData.cards));
+        initializeCarouselScroll(worstCarousel);
     }
 
     /* Listen for filter toggle changes to update carousel titles */
