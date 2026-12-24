@@ -6,7 +6,8 @@
     <title>About | V.E.G.A.S. Cooldown Benchmark</title>
     <link rel="stylesheet" href="css/style.css?v=crimson-score-1">
     <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/about-pillar-cards.css?v=crimson-score-1">
+    <link rel="stylesheet" href="css/about-pillar-cards.css?v=about-game-pillar-toggle-1">
+    <link rel="stylesheet" href="css/game-detail.css?v=game-detail-breakdown-3">
 </head>
 <body>
 
@@ -44,12 +45,16 @@
             <p>We only score games that are at least 3 years old — this keeps us away from hype cycles and gives you a fair, honest and definitive verdict on whether a game and studio actually earned their score.</p>
         </div>
         <div class="content-block">
-            <div class="about-grid">
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">V</span>alues</h2>
-                    <div class="pillar-points">25 points</div>
-                    <div class="pillar-content">
-                    <p>Launch price, monetization, early access, and included features.</p>
+            <div class="about-grid game-pillar-list">
+                <div class="game-pillar">
+                    <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="about-pillar-values-details">
+                        <span class="game-pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5c0-1.1-1.6-2-3.5-2s-3.5.9-3.5 2 1.6 2 3.5 2 3.5.9 3.5 2-1.6 2-3.5 2-3.5-.9-3.5-2M12 5v14"></path></svg>
+                        </span>
+                        <span class="game-pillar-heading"><span class="game-pillar-name">Values</span><span class="game-pillar-summary">Launch price, monetization, early access, and included features.</span></span>
+                        <span class="game-pillar-score">25 points</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="game-pillar-content" id="about-pillar-values-details" hidden>
                         <h3><strong>Day 1 Launch Value</strong></h3>
                         <ul>
                             <li><span class="bonus points-p5">Budget Kings</span> Games launched with love and soul, not greed and pipe dreams. These games cost less than the average price of similar games released the same year. <span class="bonus points-p5">+5 points</span></li>
@@ -94,11 +99,15 @@
                     </div>
                 </div>
 
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">E</span>thics</h2>
-                    <div class="pillar-points">25 points</div>
-                    <div class="pillar-content">
-                        <p>Kudos for honest marketing and long-term developer support over the years.</p>
+                <div class="game-pillar">
+                    <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="about-pillar-ethics-details">
+                        <span class="game-pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+                        </span>
+                        <span class="game-pillar-heading"><span class="game-pillar-name">Ethics</span><span class="game-pillar-summary">Kudos for honest marketing and long-term developer support over the years.</span></span>
+                        <span class="game-pillar-score">25 points</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="game-pillar-content" id="about-pillar-ethics-details" hidden>
                         <h3><strong>Marketing & Communication</strong></h3>
                         <ul>
                             <li><span class="bonus points-p5">Perfect Marketing</span> Games that came out within 18 months of initial announcement with no fake promises, with multiple trailers and no push backed dates. They were organized enough to avoid the infamous "crunch-time" and delivered on time! Major Kudos!. <span class="bonus points-p5">+5 points</span></li>
@@ -120,11 +129,15 @@
                     </div>
                 </div>
 
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">G</span>ameplay</h2>
-                    <div class="pillar-points">10 points</div>
-                    <div class="pillar-content">
-                        <p>Rewards gameplay depth, campaign length, and player choice.</p>
+                <div class="game-pillar">
+                    <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="about-pillar-gameplay-details">
+                        <span class="game-pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.8 5.2l-1 3.2a2 2 0 0 1-3.2 1l-2.2-1.8h-5.8l-2.2 1.8a2 2 0 0 1-3.2-1l-1-3.2A4 4 0 0 1 6.5 8Z"></path><path d="M8 10v4M6 12h4M16.5 11h.01M18.5 13h.01"></path></svg>
+                        </span>
+                        <span class="game-pillar-heading"><span class="game-pillar-name">Gameplay</span><span class="game-pillar-summary">Rewards gameplay depth, campaign length, and player choice.</span></span>
+                        <span class="game-pillar-score">10 points</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="game-pillar-content" id="about-pillar-gameplay-details" hidden>
                          <h3><strong>Campaign Length</strong></h3>
                         <ul>
                             <li><span class="bonus points-p5">The Long Haul</span> Games with a massive 20+ hour main campaign. Plenty of bang for your buck! <span class="bonus points-p5">+5 points</span></li>
@@ -139,11 +152,15 @@
                         </ul>
                 </div>
                 </div>
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">A</span>ccessibility</h2>
-                    <div class="pillar-points">10 points</div>
-                    <div class="pillar-content">
-                        <p>Rates accessibility in input controller support, display settings, and language localization.</p>
+                <div class="game-pillar">
+                    <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="about-pillar-accessibility-details">
+                        <span class="game-pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"></circle><path d="M5 8.5h14M12 7v7m0-3-4 3m4-3 4 3m-4 0-3 6m3-6 3 6"></path></svg>
+                        </span>
+                        <span class="game-pillar-heading"><span class="game-pillar-name">Accessibility</span><span class="game-pillar-summary">Rates accessibility in input controller support, display settings, and language localization.</span></span>
+                        <span class="game-pillar-score">10 points</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="game-pillar-content" id="about-pillar-accessibility-details" hidden>
                         <h3><strong>Input & Controls</strong></h3>
                         <ul>
                             <li><span class="bonus points-p2">Multiple Inputs</span> Support for multiple standard input methods natively, such as both Keyboard & Mouse AND Controller. This allows players to customize their experience to their preferences. <span class="bonus points-p2">+2 points</span></li>
@@ -162,11 +179,15 @@
                         </ul>
                     </div>
                 </div>
-                <div class="acronym-block about-pillar-collapsed">
-                    <h2><span class="letter">S</span>tandards</h2>
-                    <div class="pillar-points">30 points</div>
-                    <div class="pillar-content">
-                        <p>Measures technical performance, community freedom, and launch reception.</p>
+                <div class="game-pillar">
+                    <button class="game-pillar-toggle" type="button" aria-expanded="false" aria-controls="about-pillar-standards-details">
+                        <span class="game-pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m12 3 2.2 2.2 3.1-.2.9 3 2.6 1.7-1.1 2.9 1.1 2.9-2.6 1.7-.9 3-3.1-.2L12 22l-2.2-2.2-3.1.2-.9-3-2.6-1.7 1.1-2.9-1.1-2.9 2.6-1.7.9-3 3.1.2L12 3Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+                        </span>
+                        <span class="game-pillar-heading"><span class="game-pillar-name">Standards</span><span class="game-pillar-summary">Measures technical performance, community freedom, and launch reception.</span></span>
+                        <span class="game-pillar-score">30 points</span><span class="game-pillar-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="game-pillar-content" id="about-pillar-standards-details" hidden>
                         <h3><strong>Connectivity & Longevity</strong></h3>
                         <ul>
                             <li><span class="bonus points-p5">Solo Power</span> Games that are fully playable offline independently of remote servers or online accounts. You own what you bought. <span class="bonus points-p5">+5 points</span></li>
@@ -211,8 +232,8 @@
 
     <script src="js/spotlight.js"></script>
     <script src="js/burger-menu.js"></script>
-    <script src="js/see-more.js"></script>
-    <script src="js/game-score-tiers.js"></script>
-    <script src="js/about-rubric-colors.js"></script>
+    <script src="js/game-breakdown.js?v=game-detail-breakdown-2"></script>
+    <script src="js/game-score-tiers.js?v=pillar-sum-tiers-1"></script>
+    <script src="js/about-rubric-colors.js?v=about-game-pillar-toggle-1"></script>
 </body>
 </html>

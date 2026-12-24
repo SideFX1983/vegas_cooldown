@@ -238,7 +238,7 @@
       "total": {
         "score": 97,
         "max": 100,
-        "tier": 1,
+        "tier": 5,
         "percent": 97
       },
       "pillars": {
@@ -449,7 +449,7 @@
       "total": {
         "score": 90,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 90
       },
       "pillars": {
@@ -660,7 +660,7 @@
       "total": {
         "score": 90,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 90
       },
       "pillars": {
@@ -871,7 +871,7 @@
       "total": {
         "score": 90,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 90
       },
       "pillars": {
@@ -1082,7 +1082,7 @@
       "total": {
         "score": 90,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 90
       },
       "pillars": {
@@ -1293,7 +1293,7 @@
       "total": {
         "score": 90,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 90
       },
       "pillars": {
@@ -1504,7 +1504,7 @@
       "total": {
         "score": 90,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 90
       },
       "pillars": {
@@ -1715,7 +1715,7 @@
       "total": {
         "score": 90,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 90
       },
       "pillars": {
@@ -1926,7 +1926,7 @@
       "total": {
         "score": 90,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 90
       },
       "pillars": {
@@ -2137,7 +2137,7 @@
       "total": {
         "score": 85,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 85
       },
       "pillars": {
@@ -2348,7 +2348,7 @@
       "total": {
         "score": 85,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 85
       },
       "pillars": {
@@ -2559,7 +2559,7 @@
       "total": {
         "score": 85,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 85
       },
       "pillars": {
@@ -2770,7 +2770,7 @@
       "total": {
         "score": 85,
         "max": 100,
-        "tier": 5,
+        "tier": 4,
         "percent": 85
       },
       "pillars": {
@@ -2981,7 +2981,7 @@
       "total": {
         "score": 80,
         "max": 100,
-        "tier": 5,
+        "tier": 3,
         "percent": 80
       },
       "pillars": {
@@ -3192,7 +3192,7 @@
       "total": {
         "score": 0,
         "max": 100,
-        "tier": 5,
+        "tier": 1,
         "percent": 0
       },
       "pillars": {
@@ -3403,7 +3403,7 @@
       "total": {
         "score": 0,
         "max": 100,
-        "tier": 5,
+        "tier": 1,
         "percent": 0
       },
       "pillars": {
@@ -3602,20 +3602,20 @@
       "card_image_alt": "Star Wars Battlefront 2015 key art"
     },
     "content": {
-      "short_description": "An online-only multiplayer game that became unplayable after server shutdowns, leaving physical copies as non-functional media.",
-      "reviewer_notes": "Total 80/100; strongest pillar is values, with accessibility as the main score limiter.",
+      "short_description": "A multiplayer-focused shooter that remains playable; the abandoned-game penalty does not apply.",
+      "reviewer_notes": "Total 75/100; strong values, gameplay, and accessibility, with Standards at 15/30.",
       "values_findings": "Exemplifies responsible monetization with premium pricing and zero exploitative mechanics. Launched at $59.99. No day-one microtransactions. No loot boxes or randomized paid rewards.",
       "ethics_findings": "Demonstrates mixed ethics with some transparency gaps. Announced well ahead of 2015 release. Post-launch support sustained.",
       "gameplay_findings": "Provides exceptional gameplay depth with substantial campaign and multiple meaningful outcomes. Designed as single-player experience. Multiplayer features added post-launch. Multiple endings reward different playstyles.",
       "accessibility_findings": "Provides comprehensive accessibility including multiple control schemes and localization. Multi-language localization included.",
-      "standards_findings": "Achieves technical or service limitations affecting play. Fully offline-playable campaign. Legacy release exemption applied (pre-2010)."
+      "standards_findings": "Remains playable, so it does not incur the abandoned-game penalty. Positive initial reception and average file size balance limited crossplay and modding support."
     },
     "scores": {
       "total": {
-        "score": 0,
+        "score": 75,
         "max": 100,
-        "tier": 5,
-        "percent": 0
+        "tier": 3,
+        "percent": 75
       },
       "pillars": {
         "values": {
@@ -3635,7 +3635,7 @@
           "max": 10
         },
         "standards": {
-          "score": -85,
+          "score": 15,
           "max": 30
         }
       }
@@ -3757,7 +3757,7 @@
       },
       "standards": {
         "max": 30,
-        "score": -85,
+        "score": 15,
         "questions": [
           {
             "id": "Q16",
@@ -3768,8 +3768,8 @@
           {
             "id": "Q17",
             "label": "Game completely playable offline",
-            "score": -100,
-            "rationale": "Game requires dead servers and can no longer be played. Offline playability: Cannot be played."
+            "score": 0,
+            "rationale": "The game remains playable, so the dead-server/unplayable penalty does not apply. It does not qualify for the full offline-playability bonus."
           },
           {
             "id": "Q18",
@@ -3792,7 +3792,7 @@
         ]
       },
       "total": {
-        "score": 0,
+        "score": 75,
         "max": 100
       }
     }

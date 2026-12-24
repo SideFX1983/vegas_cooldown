@@ -148,13 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ));
     }
 
-    function carouselMatchesGenre(carouselGenre, selectedGenre) {
-        const genreValues = getGenreValues(carouselGenre);
-        const selectedValues = getGenreValues(selectedGenre);
-
-        return [...selectedValues].some(selected => genreValues.has(selected));
-    }
-
     function updateNoResultsMessage(hasVisibleCards) {
         const stack = document.getElementById('carousels-stack');
         if (!stack) return;
@@ -183,82 +176,35 @@ document.addEventListener('DOMContentLoaded', () => {
             || state.endYear !== maxYear;
     }
 
-    function getCarouselTitle(genre, isDefaultAllTime = false, isDefaultAllTimeWorst = false, carouselType = '') {
-        if (carouselType === 'recent') return 'Recently Added';
-        if (carouselType === 'coming-soon') return 'Coming Soon';
-        if (isDefaultAllTime) return 'All-Time Greatest Games';
-        if (isDefaultAllTimeWorst) return 'All-Time Worst Games';
+    function getFilterResultsSection(stack) {
+        let section = stack.querySelector('.filter-results-section');
+        if (section) return section;
 
-        if (state.startYear !== minYear || state.endYear !== maxYear) {
-            return `Top 10 ${genre} games from ${state.startYear}-${state.endYear}`;
-        }
+        section = document.createElement('section');
+        section.className = 'carousel-section filter-results-section is-filter-hidden';
+        section.dataset.carouselType = 'filter-results';
 
-        return `Top 10 ${genre} games of all-time`;
+        const title = document.createElement('h2');
+        title.className = 'carousel-title';
+
+        const carousel = document.createElement('div');
+        carousel.className = 'game-card-carousel';
+
+        section.append(title, carousel);
+        stack.insertBefore(section, stack.firstChild);
+        initializeCarouselScroll(carousel);
+
+        return section;
     }
 
-    function updateCarouselSections(selectedGenres, selectedPublishers) {
+    function updateCarouselSections(showFilterResults) {
         const stack = document.getElementById('carousels-stack');
         if (!stack) return;
 
-        const sections = [...stack.querySelectorAll('.carousel-section')];
-        const isDefaultAllTime = !hasActiveFilters(selectedGenres, selectedPublishers);
-        const sectionMatchesSelectedGenre = section => {
-            if (isDefaultAllTime) return true;
-            if (section.dataset.carouselDefault === 'all-time') return false;
-            if (!selectedGenres.length) return true;
-
-            const sectionGenre = section.dataset.carouselGenre;
-            const sectionCards = [...section.querySelectorAll('.ornate-game-card')];
-            return selectedGenres.some(genre => (
-                carouselMatchesGenre(sectionGenre, genre)
-                || sectionCards.some(card => cardMatchesGenre(card.dataset.filterGenre, genre))
-            ));
-        };
-
-        sections.forEach(section => {
-            const title = section.querySelector('.carousel-title');
-            if (title) {
-                title.textContent = getCarouselTitle(
-                    section.dataset.carouselGenre || 'Game',
-                    section.dataset.carouselDefault === 'all-time',
-                    section.dataset.carouselDefault === 'all-time-worst',
-                    section.dataset.carouselType
-                );
-            }
-        });
-
-        if (isDefaultAllTime) {
-            sections
-                .sort((firstSection, secondSection) => {
-                    const firstIndex = Number(firstSection.dataset.carouselIndex || 0);
-                    const secondIndex = Number(secondSection.dataset.carouselIndex || 0);
-                    return firstIndex - secondIndex;
-                })
-                .forEach(section => stack.appendChild(section));
-        } else if (selectedGenres.length) {
-            const selectedSections = sections.filter(sectionMatchesSelectedGenre);
-            const remainingSections = sections
-                .filter(section => !selectedSections.includes(section))
-                .sort((firstSection, secondSection) => {
-                    const firstIndex = Number(firstSection.dataset.carouselIndex || 0);
-                    const secondIndex = Number(secondSection.dataset.carouselIndex || 0);
-                    return firstIndex - secondIndex;
-                });
-
-            [...selectedSections, ...remainingSections].forEach(section => stack.appendChild(section));
-        } else {
-            sections
-                .sort((firstSection, secondSection) => {
-                    const firstIndex = Number(firstSection.dataset.carouselIndex || 0);
-                    const secondIndex = Number(secondSection.dataset.carouselIndex || 0);
-                    return firstIndex - secondIndex;
-                })
-                .forEach(section => stack.appendChild(section));
-        }
-
-        sections.forEach(section => {
-            section.classList.toggle('is-filter-hidden', !sectionMatchesSelectedGenre(section));
-        });
+        stack.querySelectorAll('.carousel-section:not(.filter-results-section)')
+            .forEach(section => section.classList.toggle('is-filter-hidden', showFilterResults));
+        stack.querySelector('.filter-results-section')
+            ?.classList.toggle('is-filter-hidden', !showFilterResults);
     }
 
     function cardMatchesPublisher(cardPublisher, selectedPublisher) {
@@ -268,14 +214,49 @@ document.addEventListener('DOMContentLoaded', () => {
     function applyFilters() {
         const selectedGenres = [...state.genres];
         const selectedPublishers = [...state.publishers];
+        const showFilterResults = hasActiveFilters(selectedGenres, selectedPublishers);
+        const stack = document.getElementById('carousels-stack');
+        const resultsSection = showFilterResults && stack
+            ? getFilterResultsSection(stack)
+            : stack?.querySelector('.filter-results-section');
 
-        updateCarouselSections(selectedGenres, selectedPublishers);
+        updateCarouselSections(showFilterResults);
+
+        if (showFilterResults && resultsSection) {
+            const matchingCards = (globalGameData?.cards || [])
+                .filter(card => {
+                    const year = Number(card.releaseYear || 0);
+                    const matchesYear = year >= state.startYear && year <= state.endYear;
+                    const matchesGenre = selectedGenres.length === 0
+                        || selectedGenres.some(genre => cardMatchesGenre(card.genre, genre));
+                    const matchesPublisher = selectedPublishers.length === 0
+                        || selectedPublishers.some(publisher => cardMatchesPublisher(card.publisher, publisher));
+
+                    return matchesYear && matchesGenre && matchesPublisher;
+                })
+                .map(cloneCardData)
+                .sort((firstCard, secondCard) => {
+                    const sortDirection = state.sortMode === 'worst' ? 1 : -1;
+                    return (getComputedTotalScoreFromCardData(firstCard) - getComputedTotalScoreFromCardData(secondCard)) * sortDirection;
+                });
+
+            const resultTitle = resultsSection.querySelector('.carousel-title');
+            const resultCarousel = resultsSection.querySelector('.game-card-carousel');
+            if (resultTitle) resultTitle.textContent = `Filtered Games (${matchingCards.length})`;
+            if (resultCarousel) {
+                populateCarouselFromCardData(resultCarousel, matchingCards);
+                resultCarousel.dispatchEvent(new Event('scroll'));
+            }
+        }
 
         document.querySelectorAll('.game-card-carousel').forEach(carousel => {
             const cards = [...carousel.querySelectorAll('.ornate-game-card')];
             const section = carousel.closest('.carousel-section');
-            const useCarouselGenreFilter = Boolean(section?.dataset.carouselGenre);
-            const sortDirection = section?.dataset.carouselDefault === 'all-time-worst' ? 1 : -1;
+            const isFilterResults = section?.classList.contains('filter-results-section');
+            let sortDirection = section?.dataset.carouselDefault === 'all-time-worst' ? 1 : -1;
+            if (isFilterResults) {
+                sortDirection = state.sortMode === 'worst' ? 1 : -1;
+            }
 
             cards
                 .sort((firstCard, secondCard) => {
@@ -288,8 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cards.forEach(card => {
                 const year = Number(card.dataset.filterYear || 0);
                 const matchesYear = year >= state.startYear && year <= state.endYear;
-                const matchesGenre = (useCarouselGenreFilter && selectedGenres.some(genre => carouselMatchesGenre(section.dataset.carouselGenre, genre)))
-                    || selectedGenres.length === 0
+                const matchesGenre = selectedGenres.length === 0
                     || selectedGenres.some(genre => cardMatchesGenre(card.dataset.filterGenre, genre));
                 const matchesPublisher = selectedPublishers.length === 0
                     || selectedPublishers.some(publisher => cardMatchesPublisher(card.dataset.filterPublisher, publisher));

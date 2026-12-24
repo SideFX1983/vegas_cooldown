@@ -30,6 +30,7 @@ function initializePillarListItemBehavior(root = document) {
     const pillarListItems = root.querySelectorAll('.about-pillar-collapsed li, .about-pillar-expanded li');
 
     pillarListItems.forEach((li, index) => {
+        if (li.closest('.game-benchmark-list')) return;
         if (li.dataset.liToggleReady === 'true') return;
 
         const firstLabelSpan = li.querySelector('span');

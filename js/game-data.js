@@ -696,6 +696,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const content = benchmarkEntry?.content || {};
         const total = benchmarkEntry?.scores?.total || {};
         const pillars = benchmarkEntry?.scores?.pillars || {};
+        const totalTier = getTierFromPillars(pillars);
+
+        if (totalTier === null || total.tier !== totalTier) {
+            console.error(`Stored total tier does not match pillar scores for ${game.slug || game.name || 'unknown game'}.`);
+        }
 
         if (game.name) {
             document.title = `${game.name} | V.E.G.A.S. Cooldown Benchmark`;
@@ -742,7 +747,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderBenchmarkMatchesForData(benchmarkEntry);
 
         if (Number.isFinite(total.score)) {
-            updateOrnateGameCardScore(document.querySelector('.ornate-game-card'), total.score, total.tier);
+            updateOrnateGameCardScore(document.querySelector('.ornate-game-card'), total.score, totalTier);
         }
         jsonDataLoaded = true;
     }

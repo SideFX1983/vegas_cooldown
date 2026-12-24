@@ -109,7 +109,9 @@ function updateCarouselTitles(sortMode = 'best') {
         const titleElement = section.querySelector('.carousel-title');
         if (!titleElement) return;
 
-        if (section.dataset.carouselType === 'recent' || section.dataset.carouselType === 'coming-soon') {
+        if (section.dataset.carouselType === 'recent'
+            || section.dataset.carouselType === 'coming-soon'
+            || section.dataset.carouselType === 'filter-results') {
             return;
         }
 
@@ -174,6 +176,10 @@ function toCardDataFromBenchmarkEntry(entry, sourcePath = '') {
         Number(pillars?.accessibility?.score || 0),
         Number(pillars?.standards?.score || 0)
     ];
+    const totalTier = getTierFromPillars(pillars);
+    if (totalTier === null || total.tier !== totalTier) {
+        console.error(`Stored total tier does not match pillar scores for ${game.slug || game.name || 'unknown game'}.`);
+    }
 
     return {
         imageSrc: assets.card_image_url || 'img/hollow-knight-silksong.jpeg',
@@ -186,7 +192,7 @@ function toCardDataFromBenchmarkEntry(entry, sourcePath = '') {
         releaseYear: String(game.release_year || ''),
         releaseDate: game.release_date || game.releaseDate || game.release_datetime || '',
         totalScore: String(total.score ?? 0),
-        totalTier: Number.isFinite(Number(total.tier)) ? Number(total.tier) : null,
+        totalTier,
         pillarMaxes: [
             Number(pillars?.values?.max || 25),
             Number(pillars?.ethics?.max || 25),
@@ -368,9 +374,7 @@ function createGameCard(cardData) {
     });
     const backendTotalScore = Number(cardData.totalScore);
     const backendScore = Number.isFinite(backendTotalScore) ? backendTotalScore : 0;
-    const backendScoreTier = Number.isFinite(Number(cardData.totalTier))
-        ? Number(cardData.totalTier)
-        : null;
+    const backendScoreTier = Number.isInteger(cardData.totalTier) ? cardData.totalTier : null;
 
     if (cardElement) {
         updateOrnateGameCardScore(cardElement, backendScore, backendScoreTier);

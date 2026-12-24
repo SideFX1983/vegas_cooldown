@@ -21,6 +21,26 @@ function getTierFromPercent(percent) {
     return 1;
 }
 
+function getTierFromTotalScore(totalScore) {
+    if (!Number.isFinite(totalScore)) return null;
+    const boundedScore = Math.max(0, Math.min(100, totalScore));
+
+    if (boundedScore >= 91) return 5;
+    if (boundedScore >= 81) return 4;
+    if (boundedScore >= 71) return 3;
+    if (boundedScore >= 61) return 2;
+    return 1;
+}
+
+function getTierFromPillars(pillars) {
+    const pillarKeys = ['values', 'ethics', 'gameplay', 'accessibility', 'standards'];
+    const pillarScores = pillarKeys.map(key => pillars?.[key]?.score);
+    if (!pillarScores.every(Number.isFinite)) return null;
+
+    const totalScore = pillarScores.reduce((sum, score) => sum + score, 0);
+    return getTierFromTotalScore(totalScore);
+}
+
 function getTierFromCriterionScore(score, branches) {
     const scores = Object.keys(branches || {})
         .map(Number)

@@ -42,8 +42,8 @@ function renderOrnateGameCardTitle(titleElement, title) {
 function updateOrnateGameCardScore(cardElement, totalScore, suppliedTier) {
     if (!cardElement || !Number.isFinite(totalScore)) return null;
 
-    const tier = Number.isFinite(Number(suppliedTier))
-        ? Number(suppliedTier)
+    const tier = Number.isInteger(suppliedTier) && suppliedTier >= 1 && suppliedTier <= 5
+        ? suppliedTier
         : null;
     const frameClasses = [
         'card-frame-gold',
